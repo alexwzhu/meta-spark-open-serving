@@ -1,5 +1,3 @@
-# serving
-
 Working directory for the Open Kernel Challenge serving track: a lossless patch to SGLang
 v0.5.23 that makes it serve Muse Spark Open faster. The rules are in [RULES.md](RULES.md).
 
