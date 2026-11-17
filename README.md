@@ -31,6 +31,12 @@ and checked byte-for-byte against stock. End-to-end scoring happens on the chall
                           check and scored runs
 ```
 
+The orchestrator spawns three kinds of short-lived agents, each started fresh for a single
+job. A **worker** takes one backlog item, implements it in its own git worktree and
+benchmarks it. A **verifier** independently reruns the benchmark and bit check on that
+worker's branch, and an **integrator** merges the verified changes and produces the patch.
+The orchestrator runs up to four workers at a time; they share the one GPU through a lock.
+
 ## How a change moves through the system
 
 1. The **orchestrator** picks an open item from [BACKLOG.md](BACKLOG.md) and launches a fresh
