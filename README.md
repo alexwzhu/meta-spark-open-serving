@@ -1,9 +1,9 @@
-Working directory for the Open Kernel Challenge serving track: a lossless patch to SGLang
-v0.5.23 that makes it serve Muse Spark Open faster. The rules are in [RULES.md](RULES.md).
+Working directory for the Open Kernel Challenge serving track, a lossless patch to SGLang 
+that makes it serve Muse Spark Open faster. The rules are in [RULES.md](RULES.md).
 
-A swarm of Claude agents develops the patch on a single-GPU VM, where each change is timed
+A swarm of Claude agents develops the patch on a NVIDIA H200 NVLink, where each change is timed
 and checked byte-for-byte against stock. End-to-end scoring happens on the challenge's
-8×H200 node through `okc`, run from the Mac.
+8×H200 node.
 
 ## Architecture
 
