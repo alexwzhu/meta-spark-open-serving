@@ -37,15 +37,15 @@ Status values: `open`, `in-progress`, `verified`, `merged`, `rejected` (see `LED
 
 | # | Candidate | Where | Bit-exactness | Status |
 |---|---|---|---|---|
-| K1 | Use Marlin's sorted-prefix specialization on the EP path | `muse_spark_fp4_moe.py:414-482`, `kernels/ops/moe/moe_wna16_marlin.py:171-173` | Should be exact; check | open |
+| K1 | Use Marlin's sorted-prefix specialization on the EP path | `muse_spark_fp4_moe.py:414-482`, `kernels/ops/moe/moe_wna16_marlin.py:171-173` | Should be exact; check | in-progress |
 | K2 | Slice the replicated 8192<->4096 projections per rank + all-gather | `srt/models/muse_spark.py:812-821, 726-738` | Unknown; check | open |
 | K3 | Fuse FP8 KV write + Q cast into the QK-norm/RoPE kernel | `srt/models/muse_spark.py:377-394`, `kernels/ops/attention/muse_spark_qk_norm_rope_store.py` | Cast saturation differs; check | open |
-| K4 | Reuse the load-time Marlin workspace instead of a per-call `torch.zeros` | `muse_spark_fp4_moe.py:439`, `srt/layers/quantization/marlin_utils_fp4.py:497` | Exact | open |
-| K5 | Apply the global->local expert map inside the routing kernel | `muse_spark_fp4_moe.py:404-407`, `kernels/ops/moe/muse_spark_routing.py:730` | Exact | open |
-| K6 | Do not request packed top-k ids on the Marlin path | `srt/models/muse_spark.py:837` | Exact | open |
-| K7 | Move `pre_expert_norm` before the router join so it overlaps the router | `muse_spark_fp4_moe.py:539-540`, `srt/models/muse_spark.py:839` | Exact | open |
-| K8 | Skip the second input copy on verify (already filled by `prepare_for_verify`) | `srt/model_executor/runner/decode_cuda_graph_runner.py:1567, 1908-1928` | Exact | open |
-| K9 | Bound the metadata kernel grid by actual context, not max context | `kernels/ops/attention/metadata.py:505-592` | Exact (keep page-table width) | open |
+| K4 | Reuse the load-time Marlin workspace instead of a per-call `torch.zeros` | `muse_spark_fp4_moe.py:439`, `srt/layers/quantization/marlin_utils_fp4.py:497` | Exact | rejected |
+| K5 | Apply the global->local expert map inside the routing kernel | `muse_spark_fp4_moe.py:404-407`, `kernels/ops/moe/muse_spark_routing.py:730` | Exact | verified |
+| K6 | Do not request packed top-k ids on the Marlin path | `srt/models/muse_spark.py:837` | Exact | rejected |
+| K7 | Move `pre_expert_norm` before the router join so it overlaps the router | `muse_spark_fp4_moe.py:539-540`, `srt/models/muse_spark.py:839` | Exact | in-progress |
+| K8 | Skip the second input copy on verify (already filled by `prepare_for_verify`) | `srt/model_executor/runner/decode_cuda_graph_runner.py:1567, 1908-1928` | Exact | in-progress |
+| K9 | Bound the metadata kernel grid by actual context, not max context | `kernels/ops/attention/metadata.py:505-592` | Exact (keep page-table width) | in-progress |
 | K10 | Graph-capture the eager per-step tail: draft-KV materialization | `srt/speculative/dflash_worker_v2.py:2976-2992` | Exact | open |
 | K11 | Move the eager draft-embedding all-reduce into the draft graph | `srt/speculative/dflash_worker_v2.py:2572-2582` | Exact | open |
 | K12 | Stop requesting the unused LSE output in the FA4 wrapper | `kernels/ops/attention/flash_attention_v4.py:403` | Draft only; check variant | open |

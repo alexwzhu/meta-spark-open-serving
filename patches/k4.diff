@@ -1,0 +1,23 @@
+diff --git a/python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py b/python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py
+index 41c463d..fde022e 100644
+--- a/python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py
++++ b/python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py
+@@ -392,7 +392,6 @@ class MuseSpark1xFp4Experts(nn.Module):
+         from sglang.srt.layers.moe.token_dispatcher.standard import (
+             _map_topk_ids_to_local_experts,
+         )
+-        from sglang.srt.layers.quantization.marlin_utils import marlin_make_workspace
+ 
+         hidden_states = hidden_states.contiguous()
+         num_tokens, size_k = hidden_states.shape
+@@ -436,7 +435,9 @@ class MuseSpark1xFp4Experts(nn.Module):
+ 
+         # Both aligners emit ascending block IDs with inactive blocks first;
+         # no expert remapping occurs after this ordering is established.
+-        workspace = marlin_make_workspace(hidden_states.device, max_blocks_per_sm=4)
++        # Marlin's last slice resets each reduction lock it used, so the load-time
++        # workspace is zero again after every GEMM; a layer runs on one stream at a time.
++        workspace = self.workspace
+         cache2 = torch.empty(
+             (num_tokens * topk, size_n),
+             device=hidden_states.device,

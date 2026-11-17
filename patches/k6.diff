@@ -1,0 +1,24 @@
+diff --git a/python/sglang/srt/models/muse_spark.py b/python/sglang/srt/models/muse_spark.py
+index 6b638e9..51e5ab0 100644
+--- a/python/sglang/srt/models/muse_spark.py
++++ b/python/sglang/srt/models/muse_spark.py
+@@ -833,8 +833,17 @@ class MuseSpark1xMoE(nn.Module):
+                 if use_split2
+                 else self.gate(router_input)
+             )
+-            topk_scores, topk_ids, packed_topk_ids = self._routing_op()(
+-                None, router_logits, self.top_k, True, want_packed=True
++            # Marlin experts take the materialized ids and weights; only the
++            # TRT-LLM kernels read the packed form.
++            want_packed = not (
++                isinstance(self.experts, MuseSpark1xFp4Experts)
++                and self.experts.use_marlin
++            )
++            routed = self._routing_op()(
++                None, router_logits, self.top_k, True, want_packed=want_packed
++            )
++            topk_scores, topk_ids, packed_topk_ids = (
++                routed if want_packed else (*routed, None)
+             )
+         if use_side_stream:
+             main_stream.wait_stream(side_stream)

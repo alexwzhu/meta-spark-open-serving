@@ -1,0 +1,238 @@
+diff --git a/python/sglang/kernels/ops/attention/metadata.py b/python/sglang/kernels/ops/attention/metadata.py
+index ba48665..4d17299 100644
+--- a/python/sglang/kernels/ops/attention/metadata.py
++++ b/python/sglang/kernels/ops/attention/metadata.py
+@@ -218,6 +218,7 @@ def _fused_decode_metadata_kernel(
+     swa_v2p_stride_0,
+     B,
+     max_seq_pages,
++    grid_cols,
+     PAGE_SIZE: tl.constexpr,
+     SEQ_LEN_DELTA: tl.constexpr,
+     BLOCK_COLS: tl.constexpr,
+@@ -247,49 +248,52 @@ def _fused_decode_metadata_kernel(
+     num_live_pages = tl.minimum(
+         tl.cdiv(seq_len + SEQ_LEN_DELTA, PAGE_SIZE), max_seq_pages
+     )
+-    col_start = pid_c * BLOCK_COLS
+-    if not ZERO_TAIL and col_start >= num_live_pages:
++    num_store_pages = max_seq_pages if ZERO_TAIL else num_live_pages
++    if pid_c * BLOCK_COLS >= num_store_pages:
+         return
+ 
+     row_idx = tl.load(req_pool_indices + pid_b * req_pool_indices_stride_0)
+-    cols = col_start + tl.arange(0, BLOCK_COLS)
+-    live_mask = cols < num_live_pages
+-    token_ids = tl.load(
+-        req_to_token
+-        + row_idx * req_to_token_stride_0
+-        + cols * PAGE_SIZE * req_to_token_stride_1,
+-        mask=live_mask,
+-        other=0,
+-        cache_modifier=".cg",
+-    )
+-    store_mask = cols < max_seq_pages if ZERO_TAIL else live_mask
+-    full_pages = _resolve_metadata_page_ids(
+-        token_ids, live_mask, PAGE_SIZE, full_v2p, full_v2p_stride_0
+-    )
+-    tl.store(
+-        page_table + pid_b * page_table_stride_0 + cols * page_table_stride_1,
+-        full_pages,
+-        mask=store_mask,
+-        cache_modifier=".cg",
+-    )
+-    if swa_page_table is not None:
+-        swa_pages = _resolve_metadata_page_ids(
+-            token_ids,
+-            live_mask,
+-            PAGE_SIZE,
+-            swa_v2p,
+-            swa_v2p_stride_0,
+-            full_to_swa_index_mapping,
+-            full_to_swa_mapping_stride_0,
++    # Each program takes every grid_cols-th column block of its row, so the launch
++    # is sized by grid_cols and the work by the live prefix, not by max_seq_pages.
++    for col_start in range(pid_c * BLOCK_COLS, num_store_pages, grid_cols * BLOCK_COLS):
++        cols = col_start + tl.arange(0, BLOCK_COLS)
++        live_mask = cols < num_live_pages
++        token_ids = tl.load(
++            req_to_token
++            + row_idx * req_to_token_stride_0
++            + cols * PAGE_SIZE * req_to_token_stride_1,
++            mask=live_mask,
++            other=0,
++            cache_modifier=".cg",
++        )
++        store_mask = cols < max_seq_pages if ZERO_TAIL else live_mask
++        full_pages = _resolve_metadata_page_ids(
++            token_ids, live_mask, PAGE_SIZE, full_v2p, full_v2p_stride_0
+         )
+         tl.store(
+-            swa_page_table
+-            + pid_b * swa_page_table_stride_0
+-            + cols * swa_page_table_stride_1,
+-            swa_pages,
++            page_table + pid_b * page_table_stride_0 + cols * page_table_stride_1,
++            full_pages,
+             mask=store_mask,
+             cache_modifier=".cg",
+         )
++        if swa_page_table is not None:
++            swa_pages = _resolve_metadata_page_ids(
++                token_ids,
++                live_mask,
++                PAGE_SIZE,
++                swa_v2p,
++                swa_v2p_stride_0,
++                full_to_swa_index_mapping,
++                full_to_swa_mapping_stride_0,
++            )
++            tl.store(
++                swa_page_table
++                + pid_b * swa_page_table_stride_0
++                + cols * swa_page_table_stride_1,
++                swa_pages,
++                mask=store_mask,
++                cache_modifier=".cg",
++            )
+ 
+ 
+ @triton.jit
+@@ -502,6 +506,11 @@ def draft_extend_set_metadata(
+     )
+ 
+ 
++# Programs per launch for the page-table gather; each one that finds no live column
++# block exits at once. Measured on H200 at 32 rows x 131072 pages; re-tune if it moves.
++_DECODE_METADATA_GRID_PROGRAMS = 2048
++
++
+ def normal_decode_set_metadata(
+     cache_seqlens_int32: torch.Tensor,
+     cu_seqlens_k: torch.Tensor,
+@@ -549,10 +558,13 @@ def normal_decode_set_metadata(
+         or (page_size == 1 and swa_page_table is None and full_v2p is None)
+         else 128
+     )
++    # A row's column blocks are interleaved over at most this many programs.
++    grid_cols = min(
++        triton.cdiv(max_seq_pages, block_cols),
++        max(1, _DECODE_METADATA_GRID_PROGRAMS // batch_size),
++    )
+     grid = (
+-        (1, 1)
+-        if skip_page_table or max_seq_pages == 0
+-        else (batch_size, triton.cdiv(max_seq_pages, block_cols))
++        (1, 1) if skip_page_table or max_seq_pages == 0 else (batch_size, grid_cols)
+     )
+     _fused_decode_metadata_kernel[grid](
+         seq_lens,
+@@ -582,6 +594,7 @@ def normal_decode_set_metadata(
+         swa_v2p.stride(0) if swa_v2p is not None else 0,
+         batch_size,
+         max_seq_pages,
++        grid_cols,
+         PAGE_SIZE=page_size,
+         SEQ_LEN_DELTA=seq_len_delta,
+         BLOCK_COLS=block_cols,
+diff --git a/python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py b/python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py
+index 41c463d..3011421 100644
+--- a/python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py
++++ b/python/sglang/srt/layers/muse_spark/muse_spark_fp4_moe.py
+@@ -377,11 +377,18 @@ class MuseSpark1xFp4Experts(nn.Module):
+         )
+         return output.to(out_dtype)
+ 
++    @property
++    def router_expert_map(self) -> Optional[torch.Tensor]:
++        """Global->local id table the router may apply on behalf of ``forward``."""
++        # Only the Marlin path consumes local ids; the TRT-LLM kernels take global ids.
++        return self._expert_map if self.use_marlin else None
++
+     def _marlin_expert_outputs(
+         self,
+         hidden_states: torch.Tensor,
+         topk_scores: torch.Tensor,
+         topk_ids: torch.Tensor,
++        topk_ids_are_local: bool = False,
+     ) -> tuple[torch.Tensor, torch.Tensor]:
+         """Project local routes; finalization skips undefined inactive slots."""
+         from sgl_kernel.scalar_type import scalar_types
+@@ -402,7 +409,7 @@ class MuseSpark1xFp4Experts(nn.Module):
+         expert_map = self._expert_map
+ 
+         local_topk_ids = topk_ids.to(torch.int32)
+-        if expert_map is not None:
++        if expert_map is not None and not topk_ids_are_local:
+             local_topk_ids = _map_topk_ids_to_local_experts(local_topk_ids, expert_map)
+         local_topk_ids = local_topk_ids.contiguous()
+         topk_weights = topk_scores.to(torch.float32).contiguous()
+@@ -524,6 +531,7 @@ class MuseSpark1xFp4Experts(nn.Module):
+         topk_ids: torch.Tensor,
+         post_expert_norm: Optional[nn.Module],
+         pre_expert_norm: Optional[nn.Module] = None,
++        topk_ids_are_local: bool = False,
+     ) -> torch.Tensor:
+         if post_expert_norm is None:
+             raise ValueError(
+@@ -539,7 +547,10 @@ class MuseSpark1xFp4Experts(nn.Module):
+         if pre_expert_norm is not None:
+             hidden_states = pre_expert_norm(hidden_states)
+         expert_outputs, local_topk_ids = self._marlin_expert_outputs(
+-            hidden_states, topk_scores, topk_ids
++            hidden_states,
++            topk_scores,
++            topk_ids,
++            topk_ids_are_local=topk_ids_are_local,
+         )
+         if self._post_expert_norm is not post_expert_norm:
+             self.set_post_expert_norm(post_expert_norm)
+@@ -644,6 +655,7 @@ class MuseSpark1xFp4Experts(nn.Module):
+         ] = None,
+         *,
+         ar_workspace: FinalizePushWorkspace | None = None,
++        topk_ids_are_local: bool = False,
+     ) -> torch.Tensor:
+         if self.use_marlin:
+             return self._forward_marlin(
+@@ -652,7 +664,10 @@ class MuseSpark1xFp4Experts(nn.Module):
+                 topk_ids,
+                 post_expert_norm,
+                 pre_expert_norm=pre_expert_norm,
++                topk_ids_are_local=topk_ids_are_local,
+             )
++        if topk_ids_are_local:
++            raise ValueError("The TRT-LLM NVFP4 expert path takes global expert ids")
+ 
+         from flashinfer.fused_moe import trtllm_fp4_block_scale_routed_moe
+ 
+diff --git a/python/sglang/srt/models/muse_spark.py b/python/sglang/srt/models/muse_spark.py
+index 6b638e9..e849001 100644
+--- a/python/sglang/srt/models/muse_spark.py
++++ b/python/sglang/srt/models/muse_spark.py
+@@ -823,6 +823,17 @@ class MuseSpark1xMoE(nn.Module):
+             prepared_input = self.experts.prepare_input(
+                 expert_input, self.pre_expert_norm
+             )
++        # The capturers and the SP dispatcher read global ids off the router.
++        routing_op = self._routing_op()
++        router_expert_map = None
++        if (
++            self.nvfp4_checkpoint
++            and not sp_active
++            and routing_op.sol_topk_out is None
++            and get_global_experts_capturer() is None
++        ):
++            router_expert_map = self.experts.router_expert_map
++        routing_op.set_local_expert_mapping(router_expert_map)
+         with (
+             torch.cuda.stream(side_stream)
+             if use_side_stream
+@@ -871,6 +882,7 @@ class MuseSpark1xMoE(nn.Module):
+                 prepared_input=prepared_input,
+                 packed_topk_ids=packed_topk_ids,
+                 ar_workspace=ar_workspace,
++                topk_ids_are_local=router_expert_map is not None,
+             )
+         else:
+             if self.pre_expert_norm is not None:

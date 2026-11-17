@@ -23,7 +23,10 @@ import time
 BENCH_DIR = os.path.dirname(os.path.abspath(__file__))
 WORK_DIR = os.path.dirname(BENCH_DIR)
 GOLDEN_DIR = os.path.join(BENCH_DIR, "golden")
-COMPONENTS = ("marlin_experts",)
+COMPONENTS = ("marlin_experts", "moe_routed_experts", "marlin_moe_routed")
+COMPONENTS += ("attn_decode_metadata", "attn_decode_metadata_short", "attn_decode_metadata_long")
+COMPONENTS += ("verify_input_load",)
+COMPONENTS += ("marlin_experts_prefill",)
 LOADS = (1, 4, 16, 32)
 GPU_LOCK_PATH = "/tmp/gpu.lock"
 
