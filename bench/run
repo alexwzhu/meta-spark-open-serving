@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Host wrapper: run bench.py inside the judge's container. All GPU work goes through this.
+#   bench/run marlin_experts --users 16 --tree wt/k4 --check
+# The container runs as root; no bytecode, so it leaves no root-owned files in worktrees.
+set -euo pipefail
+exec docker exec -e PYTHONDONTWRITEBYTECODE=1 okc python /work/bench/bench.py "$@"

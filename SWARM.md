@@ -28,13 +28,16 @@ How agents work on the serving-track patch on the GPU VM. Read `RULES.md` and `B
 
 ## The one bench command
 
-All GPU work goes through `bench/bench.py`. It takes the GPU lock itself, so runs queue.
+All GPU work goes through `bench/run`, from `~/serving` on the VM host. It runs in the `okc`
+container (the judge's image) and takes the GPU lock itself, so runs queue. See
+`bench/README.md` for worktrees, output fields, profiling and how to add a component.
 
-    bench/bench.py <component> --users 1|4|16|32            # time it
-    bench/bench.py <component> --users ... --check          # compare bytes with stock golden
+    bench/run <component> --users 1|4|16|32 --tree wt/<branch>           # time it
+    bench/run <component> --users ... --tree wt/<branch> --check --json  # bytes vs stock golden
 
-A win counts only if `--check` passes at every load and the speedup exceeds both 2% and the
-reported spread. Do not run GPU work any other way; concurrent runs corrupt timings.
+A win counts only if `--check` passes at every load and the `graph` speedup exceeds 2%
+(stock run-to-run spread is under 1%). Do not run GPU work any other way; concurrent runs
+corrupt timings.
 
 ## Roles
 
