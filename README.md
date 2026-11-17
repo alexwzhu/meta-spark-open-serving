@@ -18,7 +18,7 @@ and checked byte-for-byte against stock. End-to-end scoring happens on the chall
  .           .        .        :            :           .        .                   .
  .           .        .        v            v           .        .                   .
  .           .        .   Benchmark on the GPU          .        .                   .
- .           .        .   (faster? same bytes?)         .        .                   .
+ .           .        .   (correctness? speed?)         .        .                   .
  .           .        .        :                        .        .                   .
  .           .        .        v                        .        .                   .
  .   okc   < . . . . ..   Integrator . > patch.diff     .        .                   .
