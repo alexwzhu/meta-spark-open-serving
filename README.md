@@ -7,7 +7,7 @@ and checked byte for byte against stock SGLang. Scoring happens on the challenge
 ## Architecture
 
 ```
-  Mac                         Nebius VM (1x H200)                 Challenge node (8x H200)
+  My Mac                       Nebius VM (1x H200)              Challenge node (8x H200)
  . . . . . . .        . . . . . . . . . . . . . . . . . .        . . . . . . . . . . .
  .           .        .                                 .        .                   .
  .   User    . . . .> .   Orchestrator                  .        .   Scores the      .
