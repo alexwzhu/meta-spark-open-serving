@@ -37,14 +37,14 @@ Status values: `open`, `in-progress`, `verified`, `merged`, `rejected` (see `LED
 
 | # | Candidate | Where | Bit-exactness | Status |
 |---|---|---|---|---|
-| K1 | Use Marlin's sorted-prefix specialization on the EP path | `muse_spark_fp4_moe.py:414-482`, `kernels/ops/moe/moe_wna16_marlin.py:171-173` | Should be exact; check | verified |
+| K1 | Use Marlin's sorted-prefix specialization on the EP path | `muse_spark_fp4_moe.py:414-482`, `kernels/ops/moe/moe_wna16_marlin.py:171-173` | Should be exact; check | merged |
 | K2 | Slice the replicated 8192<->4096 projections per rank + all-gather | `srt/models/muse_spark.py:812-821, 726-738` | Unknown; check | open |
-| K3 | Fuse FP8 KV write + Q cast into the QK-norm/RoPE kernel | `srt/models/muse_spark.py:377-394`, `kernels/ops/attention/muse_spark_qk_norm_rope_store.py` | Cast saturation differs; check | verified |
+| K3 | Fuse FP8 KV write + Q cast into the QK-norm/RoPE kernel | `srt/models/muse_spark.py:377-394`, `kernels/ops/attention/muse_spark_qk_norm_rope_store.py` | Cast saturation differs; check | merged |
 | K4 | Reuse the load-time Marlin workspace instead of a per-call `torch.zeros` | `muse_spark_fp4_moe.py:439`, `srt/layers/quantization/marlin_utils_fp4.py:497` | Exact | rejected |
 | K5 | Apply the global->local expert map inside the routing kernel | `muse_spark_fp4_moe.py:404-407`, `kernels/ops/moe/muse_spark_routing.py:730` | Exact | merged |
 | K6 | Do not request packed top-k ids on the Marlin path | `srt/models/muse_spark.py:837` | Exact | rejected |
-| K7 | Move `pre_expert_norm` before the router join so it overlaps the router | `muse_spark_fp4_moe.py:539-540`, `srt/models/muse_spark.py:839` | Exact | verified |
-| K8 | Skip the second input copy on verify (already filled by `prepare_for_verify`) | `srt/model_executor/runner/decode_cuda_graph_runner.py:1567, 1908-1928` | Exact | verified |
+| K7 | Move `pre_expert_norm` before the router join so it overlaps the router | `muse_spark_fp4_moe.py:539-540`, `srt/models/muse_spark.py:839` | Exact | merged |
+| K8 | Skip the second input copy on verify (already filled by `prepare_for_verify`) | `srt/model_executor/runner/decode_cuda_graph_runner.py:1567, 1908-1928` | Exact | merged |
 | K9 | Bound the metadata kernel grid by actual context, not max context | `kernels/ops/attention/metadata.py:505-592` | Exact (keep page-table width) | rejected |
 | K10 | Graph-capture the eager per-step tail: draft-KV materialization | `srt/speculative/dflash_worker_v2.py:2976-2992` | Exact | open |
 | K11 | Move the eager draft-embedding all-reduce into the draft graph | `srt/speculative/dflash_worker_v2.py:2572-2582` | Exact | open |
@@ -93,7 +93,7 @@ Notes:
 These change reduction order or verify batch shape and can flip greedy argmax at near-ties:
 
 - `--speculative-num-draft-tokens` (keep 8).
-- Marlin block size selection (`muse_spark_fp4_moe.py:410-412`) and anything that changes the
+- (Lifted 2026-11-18 by user decision, see K15: reduction-order changes are acceptable if not lower precision.) Marlin block size selection (`muse_spark_fp4_moe.py:410-412`) and anything that changes the
   block count or exec config; the k-split across CTAs sets the fp32 reduction order.
 - FA3 page-table width, `max_seqlen_k`, `num_splits` (FA3 sizes splits from the table width).
 - All-reduce algorithm choice (`SGLANG_*CUSTOM_ALL_REDUCE_V2*` size thresholds).
@@ -207,3 +207,11 @@ step at 32 users and nothing at 1 user.
 
 Correction to the layer table above: at 4 users the launches under 10 us are 14 = 54 us (16%),
 not 12 = 43 us. That column counts every launch under 10 us, including the router's small ones.
+
+## Added 2026-11-18
+
+| # | Candidate | Where | Bit-exactness | Status |
+|---|---|---|---|---|
+| K15 | Size Marlin blocks by the routes that reach this EP rank (divide by global, not local, expert count) | `srt/layers/muse_spark/muse_spark_fp4_moe.py` block-size rule | NOT byte-exact where the block size changes (fp32 reduction order); gate is byte-equality at 1 user + error vs fp64 reference no larger than stock + K1 sorted path identical to generic | in-progress |
+| K13 | Skip dequant/mma for padded m-blocks inside a Marlin block | `kernels/jit/csrc/gemm/marlin_moe/marlin_template.h` | Exact in arithmetic; register-count risk as K1 | open (blocked on K15) |
+| K14 | Remove the input copy on the 8-token projection path | `bf16_gemm_dispatch` path of the pre-expert projection | Exact if GEMM kernel unchanged | open |

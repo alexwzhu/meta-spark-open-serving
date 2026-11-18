@@ -1,0 +1,428 @@
+== probe_k15_u16 11:31:38
+BIT CHECK FAILED
+== t1_marlin_experts_integration_u1 11:32:17
+== t1_marlin_experts_k15_u1 11:32:33
+== t1_marlin_experts_integration_u4 11:32:49
+== t1_marlin_experts_k15_u4 11:33:05
+== t1_marlin_experts_integration_u16 11:33:22
+== t1_marlin_experts_k15_u16 11:33:38
+BIT CHECK FAILED
+== t1_marlin_experts_integration_u32 11:33:54
+== t1_marlin_experts_k15_u32 11:34:11
+BIT CHECK FAILED
+== t1_moe_routed_experts_integration_u1 11:34:28
+== t1_moe_routed_experts_k15_u1 11:34:45
+== t1_moe_routed_experts_integration_u4 11:35:02
+== t1_moe_routed_experts_k15_u4 11:35:20
+== t1_moe_routed_experts_integration_u16 11:35:37
+== t1_moe_routed_experts_k15_u16 11:35:55
+BIT CHECK FAILED
+== t1_moe_routed_experts_integration_u32 11:36:12
+== t1_moe_routed_experts_k15_u32 11:36:30
+BIT CHECK FAILED
+== t1_marlin_moe_routed_integration_u1 11:36:47
+== t1_marlin_moe_routed_k15_u1 11:37:03
+== t1_marlin_moe_routed_integration_u4 11:37:20
+== t1_marlin_moe_routed_k15_u4 11:37:37
+== t1_marlin_moe_routed_integration_u16 11:37:54
+== t1_marlin_moe_routed_k15_u16 11:38:12
+BIT CHECK FAILED
+== t1_marlin_moe_routed_integration_u32 11:38:29
+== t1_marlin_moe_routed_k15_u32 11:38:46
+BIT CHECK FAILED
+== t1_marlin_experts_midbatch_integration_u1 11:39:03
+marlin_experts_midbatch: users=1 tokens=64 gemm_calls=[{'moe_block_size': 32, 'size_m': 64, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 32, 'size_m': 512, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== t1_marlin_experts_midbatch_k15_u1 11:39:19
+marlin_experts_midbatch: users=1 tokens=64 gemm_calls=[{'moe_block_size': 8, 'size_m': 64, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 512, 'is_ep': True, 'expert_ids_are_sorted': True}]
+BIT CHECK FAILED
+== t1_marlin_experts_midbatch_integration_u4 11:39:36
+marlin_experts_midbatch: users=4 tokens=80 gemm_calls=[{'moe_block_size': 32, 'size_m': 80, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 32, 'size_m': 640, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== t1_marlin_experts_midbatch_k15_u4 11:39:52
+marlin_experts_midbatch: users=4 tokens=80 gemm_calls=[{'moe_block_size': 8, 'size_m': 80, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 640, 'is_ep': True, 'expert_ids_are_sorted': True}]
+BIT CHECK FAILED
+== t1_marlin_experts_midbatch_integration_u16 11:40:08
+marlin_experts_midbatch: users=16 tokens=96 gemm_calls=[{'moe_block_size': 32, 'size_m': 96, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 32, 'size_m': 768, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== t1_marlin_experts_midbatch_k15_u16 11:40:24
+marlin_experts_midbatch: users=16 tokens=96 gemm_calls=[{'moe_block_size': 8, 'size_m': 96, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 768, 'is_ep': True, 'expert_ids_are_sorted': True}]
+BIT CHECK FAILED
+== t1_marlin_experts_midbatch_integration_u32 11:40:41
+marlin_experts_midbatch: users=32 tokens=112 gemm_calls=[{'moe_block_size': 32, 'size_m': 112, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 32, 'size_m': 896, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== t1_marlin_experts_midbatch_k15_u32 11:40:57
+marlin_experts_midbatch: users=32 tokens=112 gemm_calls=[{'moe_block_size': 8, 'size_m': 112, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 896, 'is_ep': True, 'expert_ids_are_sorted': True}]
+BIT CHECK FAILED
+== t1_marlin_experts_bigbatch_integration_u1 11:41:13
+marlin_experts_bigbatch: users=1 tokens=176 rows_per_local_expert min=1 max=9 over8=2 over16=0 gemm_calls=[{'moe_block_size': 64, 'size_m': 176, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 64, 'size_m': 1408, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== t1_marlin_experts_bigbatch_k15_u1 11:41:29
+marlin_experts_bigbatch: users=1 tokens=176 rows_per_local_expert min=1 max=9 over8=2 over16=0 gemm_calls=[{'moe_block_size': 8, 'size_m': 176, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 1408, 'is_ep': True, 'expert_ids_are_sorted': True}]
+BIT CHECK FAILED
+== t1_marlin_experts_bigbatch_integration_u4 11:41:46
+marlin_experts_bigbatch: users=4 tokens=208 rows_per_local_expert min=3 max=12 over8=9 over16=0 gemm_calls=[{'moe_block_size': 64, 'size_m': 208, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 64, 'size_m': 1664, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== t1_marlin_experts_bigbatch_k15_u4 11:42:02
+marlin_experts_bigbatch: users=4 tokens=208 rows_per_local_expert min=3 max=12 over8=9 over16=0 gemm_calls=[{'moe_block_size': 8, 'size_m': 208, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 1664, 'is_ep': True, 'expert_ids_are_sorted': True}]
+BIT CHECK FAILED
+== t1_marlin_experts_bigbatch_integration_u16 11:42:19
+marlin_experts_bigbatch: users=16 tokens=224 rows_per_local_expert min=2 max=12 over8=6 over16=0 gemm_calls=[{'moe_block_size': 64, 'size_m': 224, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 64, 'size_m': 1792, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== t1_marlin_experts_bigbatch_k15_u16 11:42:35
+marlin_experts_bigbatch: users=16 tokens=224 rows_per_local_expert min=2 max=12 over8=6 over16=0 gemm_calls=[{'moe_block_size': 8, 'size_m': 224, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 1792, 'is_ep': True, 'expert_ids_are_sorted': True}]
+BIT CHECK FAILED
+== t1_marlin_experts_bigbatch_integration_u32 11:42:51
+marlin_experts_bigbatch: users=32 tokens=240 rows_per_local_expert min=3 max=13 over8=11 over16=0 gemm_calls=[{'moe_block_size': 64, 'size_m': 240, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 64, 'size_m': 1920, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== t1_marlin_experts_bigbatch_k15_u32 11:43:08
+marlin_experts_bigbatch: users=32 tokens=240 rows_per_local_expert min=3 max=13 over8=11 over16=0 gemm_calls=[{'moe_block_size': 16, 'size_m': 240, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 16, 'size_m': 1920, 'is_ep': True, 'expert_ids_are_sorted': True}]
+BIT CHECK FAILED
+== t1_marlin_experts_prefill_integration_u1 11:43:24
+== t1_marlin_experts_prefill_k15_u1 11:43:40
+== t1_marlin_experts_prefill_integration_u4 11:43:56
+BIT CHECK FAILED
+== t1_marlin_experts_prefill_k15_u4 11:44:13
+BIT CHECK FAILED
+== t1_marlin_experts_prefill_integration_u16 11:44:33
+BIT CHECK FAILED
+== t1_marlin_experts_prefill_k15_u16 11:44:54
+BIT CHECK FAILED
+== t1_marlin_experts_prefill_integration_u32 11:45:18
+BIT CHECK FAILED
+== t1_marlin_experts_prefill_k15_u32 11:45:42
+BIT CHECK FAILED
+== n1_marlin_experts_stock_u1 11:45:57
+== n1_marlin_experts_k15-nok1_u1 11:46:13
+== n1_marlin_experts_stock_u4 11:46:29
+== n1_marlin_experts_k15-nok1_u4 11:46:45
+== n1_marlin_experts_stock_u16 11:47:01
+== n1_marlin_experts_k15-nok1_u16 11:47:16
+BIT CHECK FAILED
+== n1_marlin_experts_stock_u32 11:47:32
+== n1_marlin_experts_k15-nok1_u32 11:47:48
+BIT CHECK FAILED
+== n1_moe_routed_experts_stock_u1 11:48:05
+== n1_moe_routed_experts_k15-nok1_u1 11:48:22
+== n1_moe_routed_experts_stock_u4 11:48:39
+== n1_moe_routed_experts_k15-nok1_u4 11:48:56
+== n1_moe_routed_experts_stock_u16 11:49:13
+== n1_moe_routed_experts_k15-nok1_u16 11:49:30
+BIT CHECK FAILED
+== n1_moe_routed_experts_stock_u32 11:49:47
+== n1_moe_routed_experts_k15-nok1_u32 11:50:04
+BIT CHECK FAILED
+== n1_marlin_moe_routed_stock_u1 11:50:21
+== n1_marlin_moe_routed_k15-nok1_u1 11:50:38
+== n1_marlin_moe_routed_stock_u4 11:50:54
+== n1_marlin_moe_routed_k15-nok1_u4 11:51:11
+== n1_marlin_moe_routed_stock_u16 11:51:28
+== n1_marlin_moe_routed_k15-nok1_u16 11:51:44
+BIT CHECK FAILED
+== n1_marlin_moe_routed_stock_u32 11:52:01
+== n1_marlin_moe_routed_k15-nok1_u32 11:52:17
+BIT CHECK FAILED
+== n1_marlin_experts_midbatch_stock_u1 11:52:33
+marlin_experts_midbatch: users=1 tokens=64 gemm_calls=[{'moe_block_size': 32, 'size_m': 64, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 32, 'size_m': 512, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== n1_marlin_experts_midbatch_k15-nok1_u1 11:52:49
+marlin_experts_midbatch: users=1 tokens=64 gemm_calls=[{'moe_block_size': 8, 'size_m': 64, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 512, 'is_ep': True, 'expert_ids_are_sorted': True}]
+BIT CHECK FAILED
+== n1_marlin_experts_midbatch_stock_u4 11:53:05
+marlin_experts_midbatch: users=4 tokens=80 gemm_calls=[{'moe_block_size': 32, 'size_m': 80, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 32, 'size_m': 640, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== n1_marlin_experts_midbatch_k15-nok1_u4 11:53:21
+marlin_experts_midbatch: users=4 tokens=80 gemm_calls=[{'moe_block_size': 8, 'size_m': 80, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 640, 'is_ep': True, 'expert_ids_are_sorted': True}]
+BIT CHECK FAILED
+== n1_marlin_experts_midbatch_stock_u16 11:53:37
+marlin_experts_midbatch: users=16 tokens=96 gemm_calls=[{'moe_block_size': 32, 'size_m': 96, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 32, 'size_m': 768, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== n1_marlin_experts_midbatch_k15-nok1_u16 11:53:53
+marlin_experts_midbatch: users=16 tokens=96 gemm_calls=[{'moe_block_size': 8, 'size_m': 96, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 768, 'is_ep': True, 'expert_ids_are_sorted': True}]
+BIT CHECK FAILED
+== n1_marlin_experts_midbatch_stock_u32 11:54:09
+marlin_experts_midbatch: users=32 tokens=112 gemm_calls=[{'moe_block_size': 32, 'size_m': 112, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 32, 'size_m': 896, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== n1_marlin_experts_midbatch_k15-nok1_u32 11:54:25
+marlin_experts_midbatch: users=32 tokens=112 gemm_calls=[{'moe_block_size': 8, 'size_m': 112, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 896, 'is_ep': True, 'expert_ids_are_sorted': True}]
+BIT CHECK FAILED
+== n1_marlin_experts_bigbatch_stock_u1 11:54:41
+marlin_experts_bigbatch: users=1 tokens=176 rows_per_local_expert min=1 max=9 over8=2 over16=0 gemm_calls=[{'moe_block_size': 64, 'size_m': 176, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 64, 'size_m': 1408, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== n1_marlin_experts_bigbatch_k15-nok1_u1 11:54:57
+marlin_experts_bigbatch: users=1 tokens=176 rows_per_local_expert min=1 max=9 over8=2 over16=0 gemm_calls=[{'moe_block_size': 8, 'size_m': 176, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 1408, 'is_ep': True, 'expert_ids_are_sorted': True}]
+BIT CHECK FAILED
+== n1_marlin_experts_bigbatch_stock_u4 11:55:13
+marlin_experts_bigbatch: users=4 tokens=208 rows_per_local_expert min=3 max=12 over8=9 over16=0 gemm_calls=[{'moe_block_size': 64, 'size_m': 208, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 64, 'size_m': 1664, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== n1_marlin_experts_bigbatch_k15-nok1_u4 11:55:29
+marlin_experts_bigbatch: users=4 tokens=208 rows_per_local_expert min=3 max=12 over8=9 over16=0 gemm_calls=[{'moe_block_size': 8, 'size_m': 208, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 1664, 'is_ep': True, 'expert_ids_are_sorted': True}]
+BIT CHECK FAILED
+== n1_marlin_experts_bigbatch_stock_u16 11:55:45
+marlin_experts_bigbatch: users=16 tokens=224 rows_per_local_expert min=2 max=12 over8=6 over16=0 gemm_calls=[{'moe_block_size': 64, 'size_m': 224, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 64, 'size_m': 1792, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== n1_marlin_experts_bigbatch_k15-nok1_u16 11:56:01
+marlin_experts_bigbatch: users=16 tokens=224 rows_per_local_expert min=2 max=12 over8=6 over16=0 gemm_calls=[{'moe_block_size': 8, 'size_m': 224, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 1792, 'is_ep': True, 'expert_ids_are_sorted': True}]
+BIT CHECK FAILED
+== n1_marlin_experts_bigbatch_stock_u32 11:56:17
+marlin_experts_bigbatch: users=32 tokens=240 rows_per_local_expert min=3 max=13 over8=11 over16=0 gemm_calls=[{'moe_block_size': 64, 'size_m': 240, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 64, 'size_m': 1920, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== n1_marlin_experts_bigbatch_k15-nok1_u32 11:56:33
+marlin_experts_bigbatch: users=32 tokens=240 rows_per_local_expert min=3 max=13 over8=11 over16=0 gemm_calls=[{'moe_block_size': 16, 'size_m': 240, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 16, 'size_m': 1920, 'is_ep': True, 'expert_ids_are_sorted': True}]
+BIT CHECK FAILED
+== n1_marlin_experts_prefill_stock_u1 11:56:49
+== n1_marlin_experts_prefill_k15-nok1_u1 11:57:05
+== n1_marlin_experts_prefill_stock_u4 11:57:21
+BIT CHECK FAILED
+== n1_marlin_experts_prefill_k15-nok1_u4 11:57:38
+BIT CHECK FAILED
+== n1_marlin_experts_prefill_stock_u16 11:57:58
+BIT CHECK FAILED
+== n1_marlin_experts_prefill_k15-nok1_u16 11:58:17
+BIT CHECK FAILED
+== n1_marlin_experts_prefill_stock_u32 11:58:40
+BIT CHECK FAILED
+== n1_marlin_experts_prefill_k15-nok1_u32 11:59:03
+BIT CHECK FAILED
+== c1_marlin_experts_bigbatch_canon_stock_u1 11:59:19
+marlin_experts_bigbatch: users=1 tokens=176 rows_per_local_expert min=1 max=9 over8=2 over16=0 gemm_calls=[{'moe_block_size': 64, 'size_m': 176, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 64, 'size_m': 1408, 'is_ep': True, 'expert_ids_are_sorted': True}]
+marlin_experts_bigbatch_canon: users=1 canonical_tables=[((176, 8), 64, 256)]
+== c1_marlin_experts_bigbatch_canon_integration_u1 11:59:35
+marlin_experts_bigbatch: users=1 tokens=176 rows_per_local_expert min=1 max=9 over8=2 over16=0 gemm_calls=[{'moe_block_size': 64, 'size_m': 176, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 64, 'size_m': 1408, 'is_ep': True, 'expert_ids_are_sorted': True}]
+marlin_experts_bigbatch_canon: users=1 canonical_tables=[((176, 8), 64, 256)]
+== c1_marlin_experts_bigbatch_canon_k15_u1 11:59:51
+marlin_experts_bigbatch: users=1 tokens=176 rows_per_local_expert min=1 max=9 over8=2 over16=0 gemm_calls=[{'moe_block_size': 8, 'size_m': 176, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 1408, 'is_ep': True, 'expert_ids_are_sorted': True}]
+marlin_experts_bigbatch_canon: users=1 canonical_tables=[((176, 8), 8, 256)]
+BIT CHECK FAILED
+== c1_marlin_experts_bigbatch_canon_k15-nok1_u1 12:00:07
+marlin_experts_bigbatch: users=1 tokens=176 rows_per_local_expert min=1 max=9 over8=2 over16=0 gemm_calls=[{'moe_block_size': 8, 'size_m': 176, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 1408, 'is_ep': True, 'expert_ids_are_sorted': True}]
+marlin_experts_bigbatch_canon: users=1 canonical_tables=[((176, 8), 8, 256)]
+BIT CHECK FAILED
+== c1_marlin_experts_bigbatch_canon_stock_u4 12:00:24
+marlin_experts_bigbatch: users=4 tokens=208 rows_per_local_expert min=3 max=12 over8=9 over16=0 gemm_calls=[{'moe_block_size': 64, 'size_m': 208, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 64, 'size_m': 1664, 'is_ep': True, 'expert_ids_are_sorted': True}]
+marlin_experts_bigbatch_canon: users=4 canonical_tables=[((208, 8), 64, 256)]
+== c1_marlin_experts_bigbatch_canon_integration_u4 12:00:39
+marlin_experts_bigbatch: users=4 tokens=208 rows_per_local_expert min=3 max=12 over8=9 over16=0 gemm_calls=[{'moe_block_size': 64, 'size_m': 208, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 64, 'size_m': 1664, 'is_ep': True, 'expert_ids_are_sorted': True}]
+marlin_experts_bigbatch_canon: users=4 canonical_tables=[((208, 8), 64, 256)]
+== c1_marlin_experts_bigbatch_canon_k15_u4 12:00:55
+marlin_experts_bigbatch: users=4 tokens=208 rows_per_local_expert min=3 max=12 over8=9 over16=0 gemm_calls=[{'moe_block_size': 8, 'size_m': 208, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 1664, 'is_ep': True, 'expert_ids_are_sorted': True}]
+marlin_experts_bigbatch_canon: users=4 canonical_tables=[((208, 8), 8, 256)]
+BIT CHECK FAILED
+== c1_marlin_experts_bigbatch_canon_k15-nok1_u4 12:01:11
+marlin_experts_bigbatch: users=4 tokens=208 rows_per_local_expert min=3 max=12 over8=9 over16=0 gemm_calls=[{'moe_block_size': 8, 'size_m': 208, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 1664, 'is_ep': True, 'expert_ids_are_sorted': True}]
+marlin_experts_bigbatch_canon: users=4 canonical_tables=[((208, 8), 8, 256)]
+BIT CHECK FAILED
+== c1_marlin_experts_bigbatch_canon_stock_u16 12:01:28
+marlin_experts_bigbatch: users=16 tokens=224 rows_per_local_expert min=2 max=12 over8=6 over16=0 gemm_calls=[{'moe_block_size': 64, 'size_m': 224, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 64, 'size_m': 1792, 'is_ep': True, 'expert_ids_are_sorted': True}]
+marlin_experts_bigbatch_canon: users=16 canonical_tables=[((224, 8), 64, 256)]
+== c1_marlin_experts_bigbatch_canon_integration_u16 12:01:43
+marlin_experts_bigbatch: users=16 tokens=224 rows_per_local_expert min=2 max=12 over8=6 over16=0 gemm_calls=[{'moe_block_size': 64, 'size_m': 224, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 64, 'size_m': 1792, 'is_ep': True, 'expert_ids_are_sorted': True}]
+marlin_experts_bigbatch_canon: users=16 canonical_tables=[((224, 8), 64, 256)]
+== c1_marlin_experts_bigbatch_canon_k15_u16 12:01:59
+marlin_experts_bigbatch: users=16 tokens=224 rows_per_local_expert min=2 max=12 over8=6 over16=0 gemm_calls=[{'moe_block_size': 8, 'size_m': 224, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 1792, 'is_ep': True, 'expert_ids_are_sorted': True}]
+marlin_experts_bigbatch_canon: users=16 canonical_tables=[((224, 8), 8, 256)]
+BIT CHECK FAILED
+== c1_marlin_experts_bigbatch_canon_k15-nok1_u16 12:02:15
+marlin_experts_bigbatch: users=16 tokens=224 rows_per_local_expert min=2 max=12 over8=6 over16=0 gemm_calls=[{'moe_block_size': 8, 'size_m': 224, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 1792, 'is_ep': True, 'expert_ids_are_sorted': True}]
+marlin_experts_bigbatch_canon: users=16 canonical_tables=[((224, 8), 8, 256)]
+BIT CHECK FAILED
+== c1_marlin_experts_bigbatch_canon_stock_u32 12:02:31
+marlin_experts_bigbatch: users=32 tokens=240 rows_per_local_expert min=3 max=13 over8=11 over16=0 gemm_calls=[{'moe_block_size': 64, 'size_m': 240, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 64, 'size_m': 1920, 'is_ep': True, 'expert_ids_are_sorted': True}]
+marlin_experts_bigbatch_canon: users=32 canonical_tables=[((240, 8), 64, 256)]
+== c1_marlin_experts_bigbatch_canon_integration_u32 12:02:47
+marlin_experts_bigbatch: users=32 tokens=240 rows_per_local_expert min=3 max=13 over8=11 over16=0 gemm_calls=[{'moe_block_size': 64, 'size_m': 240, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 64, 'size_m': 1920, 'is_ep': True, 'expert_ids_are_sorted': True}]
+marlin_experts_bigbatch_canon: users=32 canonical_tables=[((240, 8), 64, 256)]
+== c1_marlin_experts_bigbatch_canon_k15_u32 12:03:03
+marlin_experts_bigbatch: users=32 tokens=240 rows_per_local_expert min=3 max=13 over8=11 over16=0 gemm_calls=[{'moe_block_size': 16, 'size_m': 240, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 16, 'size_m': 1920, 'is_ep': True, 'expert_ids_are_sorted': True}]
+marlin_experts_bigbatch_canon: users=32 canonical_tables=[((240, 8), 16, 256)]
+BIT CHECK FAILED
+== c1_marlin_experts_bigbatch_canon_k15-nok1_u32 12:03:19
+marlin_experts_bigbatch: users=32 tokens=240 rows_per_local_expert min=3 max=13 over8=11 over16=0 gemm_calls=[{'moe_block_size': 16, 'size_m': 240, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 16, 'size_m': 1920, 'is_ep': True, 'expert_ids_are_sorted': True}]
+marlin_experts_bigbatch_canon: users=32 canonical_tables=[((240, 8), 16, 256)]
+BIT CHECK FAILED
+== c1_marlin_experts_prefill_canon_stock_u1 12:03:35
+marlin_experts_prefill_canon: users=1 canonical_tables=[((512, 8), 64, 256)]
+== c1_marlin_experts_prefill_canon_integration_u1 12:03:51
+marlin_experts_prefill_canon: users=1 canonical_tables=[((512, 8), 64, 256)]
+== c1_marlin_experts_prefill_canon_k15_u1 12:04:07
+marlin_experts_prefill_canon: users=1 canonical_tables=[((512, 8), 32, 256)]
+== c1_marlin_experts_prefill_canon_k15-nok1_u1 12:04:23
+marlin_experts_prefill_canon: users=1 canonical_tables=[((512, 8), 32, 256)]
+== c1_marlin_experts_prefill_canon_stock_u4 12:04:39
+marlin_experts_prefill_canon: users=4 canonical_tables=[((2048, 8), 64, 256)]
+== c1_marlin_experts_prefill_canon_integration_u4 12:04:56
+marlin_experts_prefill_canon: users=4 canonical_tables=[((2048, 8), 64, 256)]
+== c1_marlin_experts_prefill_canon_k15_u4 12:05:13
+marlin_experts_prefill_canon: users=4 canonical_tables=[((2048, 8), 64, 256)]
+== c1_marlin_experts_prefill_canon_k15-nok1_u4 12:05:30
+marlin_experts_prefill_canon: users=4 canonical_tables=[((2048, 8), 64, 256)]
+== c1_marlin_experts_prefill_canon_stock_u16 12:05:49
+marlin_experts_prefill_canon: users=16 canonical_tables=[((8192, 8), 64, 256)]
+== c1_marlin_experts_prefill_canon_integration_u16 12:06:09
+marlin_experts_prefill_canon: users=16 canonical_tables=[((8192, 8), 64, 256)]
+== c1_marlin_experts_prefill_canon_k15_u16 12:06:29
+marlin_experts_prefill_canon: users=16 canonical_tables=[((8192, 8), 64, 256)]
+== c1_marlin_experts_prefill_canon_k15-nok1_u16 12:06:48
+marlin_experts_prefill_canon: users=16 canonical_tables=[((8192, 8), 64, 256)]
+== c1_marlin_experts_prefill_canon_stock_u32 12:07:12
+marlin_experts_prefill_canon: users=32 canonical_tables=[((16384, 8), 64, 256)]
+== c1_marlin_experts_prefill_canon_integration_u32 12:07:35
+marlin_experts_prefill_canon: users=32 canonical_tables=[((16384, 8), 64, 256)]
+== c1_marlin_experts_prefill_canon_k15_u32 12:07:58
+marlin_experts_prefill_canon: users=32 canonical_tables=[((16384, 8), 64, 256)]
+== c1_marlin_experts_prefill_canon_k15-nok1_u32 12:08:21
+marlin_experts_prefill_canon: users=32 canonical_tables=[((16384, 8), 64, 256)]
+== c1_marlin_moe_routed_canon_stock_u1 12:08:37
+== c1_marlin_moe_routed_canon_integration_u1 12:08:54
+== c1_marlin_moe_routed_canon_k15_u1 12:09:11
+== c1_marlin_moe_routed_canon_k15-nok1_u1 12:09:27
+== c1_marlin_moe_routed_canon_stock_u4 12:09:44
+== c1_marlin_moe_routed_canon_integration_u4 12:10:01
+== c1_marlin_moe_routed_canon_k15_u4 12:10:17
+== c1_marlin_moe_routed_canon_k15-nok1_u4 12:10:34
+== c1_marlin_moe_routed_canon_stock_u16 12:10:51
+== c1_marlin_moe_routed_canon_integration_u16 12:11:07
+== c1_marlin_moe_routed_canon_k15_u16 12:11:24
+BIT CHECK FAILED
+== c1_marlin_moe_routed_canon_k15-nok1_u16 12:11:41
+BIT CHECK FAILED
+== c1_marlin_moe_routed_canon_stock_u32 12:11:57
+== c1_marlin_moe_routed_canon_integration_u32 12:12:14
+== c1_marlin_moe_routed_canon_k15_u32 12:12:31
+BIT CHECK FAILED
+== c1_marlin_moe_routed_canon_k15-nok1_u32 12:12:48
+BIT CHECK FAILED
+== c1_moe_routed_experts_canon_stock_u1 12:13:04
+== c1_moe_routed_experts_canon_integration_u1 12:13:21
+== c1_moe_routed_experts_canon_k15_u1 12:13:38
+== c1_moe_routed_experts_canon_k15-nok1_u1 12:13:55
+== c1_moe_routed_experts_canon_stock_u4 12:14:12
+== c1_moe_routed_experts_canon_integration_u4 12:14:29
+== c1_moe_routed_experts_canon_k15_u4 12:14:46
+== c1_moe_routed_experts_canon_k15-nok1_u4 12:15:03
+== c1_moe_routed_experts_canon_stock_u16 12:15:20
+== c1_moe_routed_experts_canon_integration_u16 12:15:36
+== c1_moe_routed_experts_canon_k15_u16 12:15:53
+BIT CHECK FAILED
+== c1_moe_routed_experts_canon_k15-nok1_u16 12:16:10
+BIT CHECK FAILED
+== c1_moe_routed_experts_canon_stock_u32 12:16:27
+== c1_moe_routed_experts_canon_integration_u32 12:16:44
+== c1_moe_routed_experts_canon_k15_u32 12:17:01
+BIT CHECK FAILED
+== c1_moe_routed_experts_canon_k15-nok1_u32 12:17:20
+BIT CHECK FAILED
+== x1_attn_decode_metadata_k15_u1 12:17:31
+== x1_attn_decode_metadata_k15_u4 12:17:42
+== x1_attn_decode_metadata_k15_u16 12:17:53
+== x1_attn_decode_metadata_k15_u32 12:18:04
+== x1_attn_decode_metadata_short_k15_u1 12:18:15
+== x1_attn_decode_metadata_short_k15_u4 12:18:26
+== x1_attn_decode_metadata_short_k15_u16 12:18:36
+== x1_attn_decode_metadata_short_k15_u32 12:18:48
+== x1_attn_decode_metadata_long_k15_u1 12:18:58
+== x1_attn_decode_metadata_long_k15_u4 12:19:09
+== x1_attn_decode_metadata_long_k15_u16 12:19:20
+== x1_attn_decode_metadata_long_k15_u32 12:19:31
+== x1_attn_decode_metadata_reuse_k15_u1 12:19:42
+== x1_attn_decode_metadata_reuse_k15_u4 12:19:53
+== x1_attn_decode_metadata_reuse_k15_u16 12:20:04
+== x1_attn_decode_metadata_reuse_k15_u32 12:20:15
+== x1_verify_input_load_k15_u1 12:20:26
+== x1_verify_input_load_k15_u4 12:20:37
+== x1_verify_input_load_k15_u16 12:20:48
+== x1_verify_input_load_k15_u32 12:20:59
+== x1_attn_qk_kv_store_k15_u1 12:21:10
+== x1_attn_qk_kv_store_k15_u4 12:21:21
+== x1_attn_qk_kv_store_k15_u16 12:21:32
+== x1_attn_qk_kv_store_k15_u32 12:21:43
+== x1_attn_qk_kv_store_exhaustive_k15_u1 12:21:54
+fp8_probe: {"torch_cuda_vs_cpu_mismatches": 127, "torch_cuda_vs_cpu_mismatches_nan": 127, "torch_cuda_bytes": {"448.0": 126, "463.0": 126, "464.0": 126, "465.0": 126, "480.0": 126, "1000.0": 126, "3e+38": 126, "inf": 126, "-465.0": 254, "-inf": 254}, "torch_cuda_nan_bytes_positive": [127], "torch_cuda_nan_bytes_negative": [127], "torch_cpu_nan_bytes_negative": [255], "torch_cuda_max_finite_byte_abs_gt_448": [126, 254], "triton_plain": {"mismatches": 0, "finite_abs_le_448": 0, "finite_448_to_464": 0, "finite_gt_464": 0, "inf": 0, "nan": 0, "examples": []}, "triton_clamped": {"mismatches": 254, "finite_abs_le_448": 0, "finite_448_to_464": 0, "finite_gt_464": 0, "inf": 0, "nan": 254, "examples": [["0x7f81", 127, 254], ["0x7f96", 127, 254], ["0x7fab", 127, 254], ["0x7fc0", 127, 254], ["0x7fd5", 127, 254], ["0x7fea", 127, 254], ["0x7fff", 127, 254], ["0xff95", 127, 254], ["0xffaa", 127, 254], ["0xffbf", 127, 254], ["0xffd4", 127, 254], ["0xffe9", 127, 254]]}, "triton_clamped_nan_kept": {"mismatches": 0, "finite_abs_le_448": 0, "finite_448_to_464": 0, "finite_gt_464": 0, "inf": 0, "nan": 0, "examples": []}}
+== x1_attn_qk_kv_store_exhaustive_k15_u4 12:22:05
+fp8_probe: {"torch_cuda_vs_cpu_mismatches": 127, "torch_cuda_vs_cpu_mismatches_nan": 127, "torch_cuda_bytes": {"448.0": 126, "463.0": 126, "464.0": 126, "465.0": 126, "480.0": 126, "1000.0": 126, "3e+38": 126, "inf": 126, "-465.0": 254, "-inf": 254}, "torch_cuda_nan_bytes_positive": [127], "torch_cuda_nan_bytes_negative": [127], "torch_cpu_nan_bytes_negative": [255], "torch_cuda_max_finite_byte_abs_gt_448": [126, 254], "triton_plain": {"mismatches": 0, "finite_abs_le_448": 0, "finite_448_to_464": 0, "finite_gt_464": 0, "inf": 0, "nan": 0, "examples": []}, "triton_clamped": {"mismatches": 254, "finite_abs_le_448": 0, "finite_448_to_464": 0, "finite_gt_464": 0, "inf": 0, "nan": 254, "examples": [["0x7f81", 127, 254], ["0x7f96", 127, 254], ["0x7fab", 127, 254], ["0x7fc0", 127, 254], ["0x7fd5", 127, 254], ["0x7fea", 127, 254], ["0x7fff", 127, 254], ["0xff95", 127, 254], ["0xffaa", 127, 254], ["0xffbf", 127, 254], ["0xffd4", 127, 254], ["0xffe9", 127, 254]]}, "triton_clamped_nan_kept": {"mismatches": 0, "finite_abs_le_448": 0, "finite_448_to_464": 0, "finite_gt_464": 0, "inf": 0, "nan": 0, "examples": []}}
+== x1_attn_qk_kv_store_exhaustive_k15_u16 12:22:16
+fp8_probe: {"torch_cuda_vs_cpu_mismatches": 127, "torch_cuda_vs_cpu_mismatches_nan": 127, "torch_cuda_bytes": {"448.0": 126, "463.0": 126, "464.0": 126, "465.0": 126, "480.0": 126, "1000.0": 126, "3e+38": 126, "inf": 126, "-465.0": 254, "-inf": 254}, "torch_cuda_nan_bytes_positive": [127], "torch_cuda_nan_bytes_negative": [127], "torch_cpu_nan_bytes_negative": [255], "torch_cuda_max_finite_byte_abs_gt_448": [126, 254], "triton_plain": {"mismatches": 0, "finite_abs_le_448": 0, "finite_448_to_464": 0, "finite_gt_464": 0, "inf": 0, "nan": 0, "examples": []}, "triton_clamped": {"mismatches": 254, "finite_abs_le_448": 0, "finite_448_to_464": 0, "finite_gt_464": 0, "inf": 0, "nan": 254, "examples": [["0x7f81", 127, 254], ["0x7f96", 127, 254], ["0x7fab", 127, 254], ["0x7fc0", 127, 254], ["0x7fd5", 127, 254], ["0x7fea", 127, 254], ["0x7fff", 127, 254], ["0xff95", 127, 254], ["0xffaa", 127, 254], ["0xffbf", 127, 254], ["0xffd4", 127, 254], ["0xffe9", 127, 254]]}, "triton_clamped_nan_kept": {"mismatches": 0, "finite_abs_le_448": 0, "finite_448_to_464": 0, "finite_gt_464": 0, "inf": 0, "nan": 0, "examples": []}}
+== x1_attn_qk_kv_store_exhaustive_k15_u32 12:22:27
+fp8_probe: {"torch_cuda_vs_cpu_mismatches": 127, "torch_cuda_vs_cpu_mismatches_nan": 127, "torch_cuda_bytes": {"448.0": 126, "463.0": 126, "464.0": 126, "465.0": 126, "480.0": 126, "1000.0": 126, "3e+38": 126, "inf": 126, "-465.0": 254, "-inf": 254}, "torch_cuda_nan_bytes_positive": [127], "torch_cuda_nan_bytes_negative": [127], "torch_cpu_nan_bytes_negative": [255], "torch_cuda_max_finite_byte_abs_gt_448": [126, 254], "triton_plain": {"mismatches": 0, "finite_abs_le_448": 0, "finite_448_to_464": 0, "finite_gt_464": 0, "inf": 0, "nan": 0, "examples": []}, "triton_clamped": {"mismatches": 254, "finite_abs_le_448": 0, "finite_448_to_464": 0, "finite_gt_464": 0, "inf": 0, "nan": 254, "examples": [["0x7f81", 127, 254], ["0x7f96", 127, 254], ["0x7fab", 127, 254], ["0x7fc0", 127, 254], ["0x7fd5", 127, 254], ["0x7fea", 127, 254], ["0x7fff", 127, 254], ["0xff95", 127, 254], ["0xffaa", 127, 254], ["0xffbf", 127, 254], ["0xffd4", 127, 254], ["0xffe9", 127, 254]]}, "triton_clamped_nan_kept": {"mismatches": 0, "finite_abs_le_448": 0, "finite_448_to_464": 0, "finite_gt_464": 0, "inf": 0, "nan": 0, "examples": []}}
+== f1_marlin_experts_fp64_stock_u1 12:22:48
+== f1_marlin_experts_fp64_k15_u1 12:23:09
+== f1_marlin_experts_fp64_integration_u1 12:23:30
+== f1_marlin_experts_fp64_k15-nok1_u1 12:23:51
+== f1_marlin_experts_fp64_stock_u4 12:24:12
+== f1_marlin_experts_fp64_k15_u4 12:24:33
+== f1_marlin_experts_fp64_integration_u4 12:24:54
+== f1_marlin_experts_fp64_k15-nok1_u4 12:25:15
+== f1_marlin_experts_fp64_stock_u16 12:25:36
+== f1_marlin_experts_fp64_k15_u16 12:25:57
+== f1_marlin_experts_fp64_integration_u16 12:26:18
+== f1_marlin_experts_fp64_k15-nok1_u16 12:26:39
+== f1_marlin_experts_fp64_stock_u32 12:27:00
+== f1_marlin_experts_fp64_k15_u32 12:27:21
+== f1_marlin_experts_fp64_integration_u32 12:27:42
+== f1_marlin_experts_fp64_k15-nok1_u32 12:28:04
+== f1_marlin_experts_midbatch_fp64_stock_u1 12:28:25
+marlin_experts_midbatch: users=1 tokens=64 gemm_calls=[{'moe_block_size': 32, 'size_m': 64, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 32, 'size_m': 512, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== f1_marlin_experts_midbatch_fp64_k15_u1 12:28:46
+marlin_experts_midbatch: users=1 tokens=64 gemm_calls=[{'moe_block_size': 8, 'size_m': 64, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 512, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== f1_marlin_experts_midbatch_fp64_integration_u1 12:29:07
+marlin_experts_midbatch: users=1 tokens=64 gemm_calls=[{'moe_block_size': 32, 'size_m': 64, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 32, 'size_m': 512, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== f1_marlin_experts_midbatch_fp64_k15-nok1_u1 12:29:28
+marlin_experts_midbatch: users=1 tokens=64 gemm_calls=[{'moe_block_size': 8, 'size_m': 64, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 512, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== f1_marlin_experts_midbatch_fp64_stock_u4 12:29:49
+marlin_experts_midbatch: users=4 tokens=80 gemm_calls=[{'moe_block_size': 32, 'size_m': 80, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 32, 'size_m': 640, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== f1_marlin_experts_midbatch_fp64_k15_u4 12:30:10
+marlin_experts_midbatch: users=4 tokens=80 gemm_calls=[{'moe_block_size': 8, 'size_m': 80, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 640, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== f1_marlin_experts_midbatch_fp64_integration_u4 12:30:31
+marlin_experts_midbatch: users=4 tokens=80 gemm_calls=[{'moe_block_size': 32, 'size_m': 80, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 32, 'size_m': 640, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== f1_marlin_experts_midbatch_fp64_k15-nok1_u4 12:30:52
+marlin_experts_midbatch: users=4 tokens=80 gemm_calls=[{'moe_block_size': 8, 'size_m': 80, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 640, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== f1_marlin_experts_midbatch_fp64_stock_u16 12:31:13
+marlin_experts_midbatch: users=16 tokens=96 gemm_calls=[{'moe_block_size': 32, 'size_m': 96, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 32, 'size_m': 768, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== f1_marlin_experts_midbatch_fp64_k15_u16 12:31:34
+marlin_experts_midbatch: users=16 tokens=96 gemm_calls=[{'moe_block_size': 8, 'size_m': 96, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 768, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== f1_marlin_experts_midbatch_fp64_integration_u16 12:31:55
+marlin_experts_midbatch: users=16 tokens=96 gemm_calls=[{'moe_block_size': 32, 'size_m': 96, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 32, 'size_m': 768, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== f1_marlin_experts_midbatch_fp64_k15-nok1_u16 12:32:16
+marlin_experts_midbatch: users=16 tokens=96 gemm_calls=[{'moe_block_size': 8, 'size_m': 96, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 768, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== f1_marlin_experts_midbatch_fp64_stock_u32 12:32:37
+marlin_experts_midbatch: users=32 tokens=112 gemm_calls=[{'moe_block_size': 32, 'size_m': 112, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 32, 'size_m': 896, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== f1_marlin_experts_midbatch_fp64_k15_u32 12:32:59
+marlin_experts_midbatch: users=32 tokens=112 gemm_calls=[{'moe_block_size': 8, 'size_m': 112, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 896, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== f1_marlin_experts_midbatch_fp64_integration_u32 12:33:20
+marlin_experts_midbatch: users=32 tokens=112 gemm_calls=[{'moe_block_size': 32, 'size_m': 112, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 32, 'size_m': 896, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== f1_marlin_experts_midbatch_fp64_k15-nok1_u32 12:33:41
+marlin_experts_midbatch: users=32 tokens=112 gemm_calls=[{'moe_block_size': 8, 'size_m': 112, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 896, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== s1_marlin_experts_sweep_fp64_stock_u1 12:34:03
+== s1_marlin_experts_sweep_fp64_stock_u4 12:34:25
+== s1_marlin_experts_sweep_fp64_stock_u16 12:34:47
+== s1_marlin_experts_sweep_fp64_stock_u32 12:35:10
+== s1_marlin_experts_midbatch_sweep_fp64_stock_u1 12:35:32
+marlin_experts_midbatch: users=1 tokens=64 gemm_calls=[{'moe_block_size': 32, 'size_m': 64, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 32, 'size_m': 512, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== s1_marlin_experts_midbatch_sweep_fp64_stock_u4 12:35:55
+marlin_experts_midbatch: users=4 tokens=80 gemm_calls=[{'moe_block_size': 32, 'size_m': 80, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 32, 'size_m': 640, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== s1_marlin_experts_midbatch_sweep_fp64_stock_u16 12:36:17
+marlin_experts_midbatch: users=16 tokens=96 gemm_calls=[{'moe_block_size': 32, 'size_m': 96, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 32, 'size_m': 768, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== s1_marlin_experts_midbatch_sweep_fp64_stock_u32 12:36:39
+marlin_experts_midbatch: users=32 tokens=112 gemm_calls=[{'moe_block_size': 32, 'size_m': 112, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 32, 'size_m': 896, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== t2_marlin_experts_k15_u1 12:36:55
+== t2_marlin_experts_integration_u1 12:37:11
+== t2_marlin_experts_k15_u4 12:37:27
+== t2_marlin_experts_integration_u4 12:37:44
+== t2_marlin_experts_k15_u16 12:38:00
+BIT CHECK FAILED
+== t2_marlin_experts_integration_u16 12:38:16
+== t2_marlin_experts_k15_u32 12:38:32
+BIT CHECK FAILED
+== t2_marlin_experts_integration_u32 12:38:49
+== t2_moe_routed_experts_k15_u1 12:39:06
+== t2_moe_routed_experts_integration_u1 12:39:23
+== t2_moe_routed_experts_k15_u4 12:39:40
+== t2_moe_routed_experts_integration_u4 12:39:57
+== t2_moe_routed_experts_k15_u16 12:40:15
+BIT CHECK FAILED
+== t2_moe_routed_experts_integration_u16 12:40:32
+== t2_moe_routed_experts_k15_u32 12:40:50
+BIT CHECK FAILED
+== t2_moe_routed_experts_integration_u32 12:41:08
+== t2_marlin_moe_routed_k15_u1 12:41:25
+== t2_marlin_moe_routed_integration_u1 12:41:41
+== t2_marlin_moe_routed_k15_u4 12:41:58
+== t2_marlin_moe_routed_integration_u4 12:42:15
+== t2_marlin_moe_routed_k15_u16 12:42:32
+BIT CHECK FAILED
+== t2_marlin_moe_routed_integration_u16 12:42:49
+== t2_marlin_moe_routed_k15_u32 12:43:07
+BIT CHECK FAILED
+== t2_marlin_moe_routed_integration_u32 12:43:24
+== t2_marlin_experts_midbatch_k15_u1 12:43:40
+marlin_experts_midbatch: users=1 tokens=64 gemm_calls=[{'moe_block_size': 8, 'size_m': 64, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 512, 'is_ep': True, 'expert_ids_are_sorted': True}]
+BIT CHECK FAILED
+== t2_marlin_experts_midbatch_integration_u1 12:43:56
+marlin_experts_midbatch: users=1 tokens=64 gemm_calls=[{'moe_block_size': 32, 'size_m': 64, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 32, 'size_m': 512, 'is_ep': True, 'expert_ids_are_sorted': True}]
+== t2_marlin_experts_midbatch_k15_u4 12:44:12
+marlin_experts_midbatch: users=4 tokens=80 gemm_calls=[{'moe_block_size': 8, 'size_m': 80, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 640, 'is_ep': True, 'expert_ids_are_sorted': True}]
+BIT CHECK FAILED

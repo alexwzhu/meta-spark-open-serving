@@ -30,6 +30,9 @@ COMPONENTS += ("marlin_experts_prefill",)
 COMPONENTS += ("attn_decode_metadata_reuse",)
 COMPONENTS += ("attn_qk_kv_store", "attn_qk_kv_store_exhaustive")
 COMPONENTS += ("marlin_experts_midbatch",)
+COMPONENTS += ("marlin_experts_fp64", "marlin_experts_midbatch_fp64")
+COMPONENTS += ("marlin_experts_sweep_fp64", "marlin_experts_midbatch_sweep_fp64")
+COMPONENTS += ("marlin_experts_bigbatch", "marlin_experts_bigbatch_canon", "marlin_experts_prefill_canon", "marlin_moe_routed_canon", "moe_routed_experts_canon")
 LOADS = (1, 4, 16, 32)
 GPU_LOCK_PATH = "/tmp/gpu.lock"
 
@@ -48,6 +51,9 @@ def _parse_args():
     parser.add_argument("--repeats", type=int, default=300)
     parser.add_argument("--no-time", action="store_true", help="skip timing")
     parser.add_argument("--json", action="store_true", help="print one JSON line")
+    parser.add_argument(
+        "--compare", action="store_true", help="numeric stats vs the stock golden (see README)"
+    )
     return parser.parse_args()
 
 
@@ -170,6 +176,20 @@ def main():
         result["bit_exact_eager"] = eager_bytes == golden
         result["bit_exact_graph"] = graph_bytes == golden
 
+    if args.compare:
+        import precision
+
+        if not os.path.exists(golden_path):
+            sys.exit(f"no golden at {golden_path}; run --save-golden on wt/stock first")
+        with open(golden_path, "rb") as handle:
+            golden = handle.read()
+        result["compare"] = {
+            "eager": precision.compare_outputs(eager_outputs, golden),
+            "graph": precision.compare_outputs(graph_outputs, golden),
+        }
+    if hasattr(component, "reference_report"):
+        result["reference"] = component.reference_report(state, eager_outputs, graph_outputs)
+
     if not args.no_time:
         result["graph"] = _time_callable(graph.replay, args.warmup, args.repeats)
         result["eager"] = _time_callable(run, args.warmup, args.repeats)
@@ -182,6 +202,8 @@ def main():
 
     if args.check and not (result["bit_exact_eager"] and result["bit_exact_graph"]):
         sys.exit("BIT CHECK FAILED")
+    if args.compare and not all(precision.compare_ok(v) for v in result["compare"].values()):
+        sys.exit("COMPARE FAILED: shape/dtype mismatch or non-finite where stock is finite")
 
 
 if __name__ == "__main__":

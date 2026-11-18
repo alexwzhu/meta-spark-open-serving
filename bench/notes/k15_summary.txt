@@ -1,0 +1,349 @@
+errors: []
+
+BIT CHECK vs stock golden (passes eager/graph of n; eager==graph count; finite; distinct shas)
+marlin_experts               u1   stock        eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['bc4a9cd4435aac54']
+marlin_experts               u1   integration  eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['bc4a9cd4435aac54']
+marlin_experts               u1   k15          eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['bc4a9cd4435aac54']
+marlin_experts               u1   k15-nok1     eager 2/2 graph 2/2 e==g 2/2 finite 2/2 shas ['bc4a9cd4435aac54']
+marlin_experts               u4   stock        eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['7e78d8d8f2150667']
+marlin_experts               u4   integration  eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['7e78d8d8f2150667']
+marlin_experts               u4   k15          eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['7e78d8d8f2150667']
+marlin_experts               u4   k15-nok1     eager 2/2 graph 2/2 e==g 2/2 finite 2/2 shas ['7e78d8d8f2150667']
+marlin_experts               u16  stock        eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['2dba398515a7bc26']
+marlin_experts               u16  integration  eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['2dba398515a7bc26']
+marlin_experts               u16  k15          eager 0/3 graph 0/3 e==g 3/3 finite 3/3 shas ['011ea38c16b5eb96']
+marlin_experts               u16  k15-nok1     eager 0/2 graph 0/2 e==g 2/2 finite 2/2 shas ['011ea38c16b5eb96']
+marlin_experts               u32  stock        eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['f583b307ca002372']
+marlin_experts               u32  integration  eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['f583b307ca002372']
+marlin_experts               u32  k15          eager 0/3 graph 0/3 e==g 3/3 finite 3/3 shas ['e41c7e9fccfa6a01']
+marlin_experts               u32  k15-nok1     eager 0/2 graph 0/2 e==g 2/2 finite 2/2 shas ['e41c7e9fccfa6a01']
+marlin_experts_bigbatch      u1   stock        eager 2/2 graph 2/2 e==g 2/2 finite 2/2 shas ['351eb8803838f3cd']
+marlin_experts_bigbatch      u1   integration  eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['351eb8803838f3cd']
+marlin_experts_bigbatch      u1   k15          eager 0/3 graph 0/3 e==g 0/3 finite 3/3 shas ['0d81769b26291ba9', '6ada0c001fd6fbf7', '8a020f6691b15865', '955c07b2ea3856a8']
+marlin_experts_bigbatch      u1   k15-nok1     eager 0/2 graph 0/2 e==g 2/2 finite 2/2 shas ['0d81769b26291ba9', '8a020f6691b15865']
+marlin_experts_bigbatch      u4   stock        eager 2/2 graph 2/2 e==g 2/2 finite 2/2 shas ['6a8d2a1e66a436fd']
+marlin_experts_bigbatch      u4   integration  eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['6a8d2a1e66a436fd']
+marlin_experts_bigbatch      u4   k15          eager 0/3 graph 0/3 e==g 0/3 finite 3/3 shas ['186fe05fc9916631', '6b47f213e881e958', '96b7806521692d51', 'a230b15d200f3eb8', 'b9744a18652122d0', 'bf347580b5db48e7']
+marlin_experts_bigbatch      u4   k15-nok1     eager 0/2 graph 0/2 e==g 0/2 finite 2/2 shas ['9687873d36c48919', 'a31d034058bfbf1f', 'effec099a7d9cd63', 'f16aab66066b4f0b']
+marlin_experts_bigbatch      u16  stock        eager 2/2 graph 2/2 e==g 2/2 finite 2/2 shas ['a011f74add93f389']
+marlin_experts_bigbatch      u16  integration  eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['a011f74add93f389']
+marlin_experts_bigbatch      u16  k15          eager 0/3 graph 0/3 e==g 0/3 finite 3/3 shas ['09727c9ba07d3cec', '0c5b1b217511a2c5', '12d1894e0118fb36', '36b13d792e3d01e8', '4c0a3bd8f796feb2', '77b2236fcd4aeeb1']
+marlin_experts_bigbatch      u16  k15-nok1     eager 0/2 graph 0/2 e==g 0/2 finite 2/2 shas ['3402dba18a0b38c2', '5266c681a6d87b8b', '97f24e387a49581c', 'e460c485e0d86e97']
+marlin_experts_bigbatch      u32  stock        eager 2/2 graph 2/2 e==g 2/2 finite 2/2 shas ['d1c9d655cf1c2840']
+marlin_experts_bigbatch      u32  integration  eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['d1c9d655cf1c2840']
+marlin_experts_bigbatch      u32  k15          eager 0/3 graph 0/3 e==g 3/3 finite 3/3 shas ['3c1e52a6c3ddb032']
+marlin_experts_bigbatch      u32  k15-nok1     eager 0/2 graph 0/2 e==g 2/2 finite 2/2 shas ['3c1e52a6c3ddb032']
+marlin_experts_midbatch      u1   stock        eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['620b37e56b990332']
+marlin_experts_midbatch      u1   integration  eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['620b37e56b990332']
+marlin_experts_midbatch      u1   k15          eager 0/3 graph 0/3 e==g 3/3 finite 3/3 shas ['fa98cd7ce7442803']
+marlin_experts_midbatch      u1   k15-nok1     eager 0/2 graph 0/2 e==g 2/2 finite 2/2 shas ['fa98cd7ce7442803']
+marlin_experts_midbatch      u4   stock        eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['279c34df7104eb02']
+marlin_experts_midbatch      u4   integration  eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['279c34df7104eb02']
+marlin_experts_midbatch      u4   k15          eager 0/3 graph 0/3 e==g 3/3 finite 3/3 shas ['40ac0e4b4d3e1023']
+marlin_experts_midbatch      u4   k15-nok1     eager 0/2 graph 0/2 e==g 2/2 finite 2/2 shas ['40ac0e4b4d3e1023']
+marlin_experts_midbatch      u16  stock        eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['46ed9fb6f9773552']
+marlin_experts_midbatch      u16  integration  eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['46ed9fb6f9773552']
+marlin_experts_midbatch      u16  k15          eager 0/3 graph 0/3 e==g 3/3 finite 3/3 shas ['c1c92a6fc7aab048']
+marlin_experts_midbatch      u16  k15-nok1     eager 0/2 graph 0/2 e==g 2/2 finite 2/2 shas ['c1c92a6fc7aab048']
+marlin_experts_midbatch      u32  stock        eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['fec7dc750700cd83']
+marlin_experts_midbatch      u32  integration  eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['fec7dc750700cd83']
+marlin_experts_midbatch      u32  k15          eager 0/3 graph 0/3 e==g 3/3 finite 3/3 shas ['d3212d8da8bac1aa']
+marlin_experts_midbatch      u32  k15-nok1     eager 0/2 graph 0/2 e==g 2/2 finite 2/2 shas ['d3212d8da8bac1aa']
+marlin_experts_bigbatch_canon u1   stock        eager 2/2 graph 2/2 e==g 2/2 finite 2/2 shas ['351eb8803838f3cd']
+marlin_experts_bigbatch_canon u1   integration  eager 2/2 graph 2/2 e==g 2/2 finite 2/2 shas ['351eb8803838f3cd']
+marlin_experts_bigbatch_canon u1   k15          eager 0/3 graph 0/3 e==g 3/3 finite 3/3 shas ['4f52ea9af7644f44']
+marlin_experts_bigbatch_canon u1   k15-nok1     eager 0/3 graph 0/3 e==g 3/3 finite 3/3 shas ['4f52ea9af7644f44']
+marlin_experts_bigbatch_canon u4   stock        eager 2/2 graph 2/2 e==g 2/2 finite 2/2 shas ['6a8d2a1e66a436fd']
+marlin_experts_bigbatch_canon u4   integration  eager 2/2 graph 2/2 e==g 2/2 finite 2/2 shas ['6a8d2a1e66a436fd']
+marlin_experts_bigbatch_canon u4   k15          eager 0/3 graph 0/3 e==g 3/3 finite 3/3 shas ['ea2d39982ecbcf4c']
+marlin_experts_bigbatch_canon u4   k15-nok1     eager 0/3 graph 0/3 e==g 3/3 finite 3/3 shas ['ea2d39982ecbcf4c']
+marlin_experts_bigbatch_canon u16  stock        eager 2/2 graph 2/2 e==g 2/2 finite 2/2 shas ['a011f74add93f389']
+marlin_experts_bigbatch_canon u16  integration  eager 2/2 graph 2/2 e==g 2/2 finite 2/2 shas ['a011f74add93f389']
+marlin_experts_bigbatch_canon u16  k15          eager 0/3 graph 0/3 e==g 3/3 finite 3/3 shas ['0110492faa398d83']
+marlin_experts_bigbatch_canon u16  k15-nok1     eager 0/3 graph 0/3 e==g 3/3 finite 3/3 shas ['0110492faa398d83']
+marlin_experts_bigbatch_canon u32  stock        eager 2/2 graph 2/2 e==g 2/2 finite 2/2 shas ['d1c9d655cf1c2840']
+marlin_experts_bigbatch_canon u32  integration  eager 2/2 graph 2/2 e==g 2/2 finite 2/2 shas ['d1c9d655cf1c2840']
+marlin_experts_bigbatch_canon u32  k15          eager 0/3 graph 0/3 e==g 3/3 finite 3/3 shas ['3c1e52a6c3ddb032']
+marlin_experts_bigbatch_canon u32  k15-nok1     eager 0/3 graph 0/3 e==g 3/3 finite 3/3 shas ['3c1e52a6c3ddb032']
+marlin_moe_routed            u1   stock        eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['490f01f484563798']
+marlin_moe_routed            u1   integration  eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['490f01f484563798']
+marlin_moe_routed            u1   k15          eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['490f01f484563798']
+marlin_moe_routed            u1   k15-nok1     eager 2/2 graph 2/2 e==g 2/2 finite 2/2 shas ['490f01f484563798']
+marlin_moe_routed            u4   stock        eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['c2b0f5c52e399181']
+marlin_moe_routed            u4   integration  eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['c2b0f5c52e399181']
+marlin_moe_routed            u4   k15          eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['c2b0f5c52e399181']
+marlin_moe_routed            u4   k15-nok1     eager 2/2 graph 2/2 e==g 2/2 finite 2/2 shas ['c2b0f5c52e399181']
+marlin_moe_routed            u16  stock        eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['987e9dc60acc34f2']
+marlin_moe_routed            u16  integration  eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['987e9dc60acc34f2']
+marlin_moe_routed            u16  k15          eager 0/3 graph 0/3 e==g 0/3 finite 3/3 shas ['0c157651b568932c', '336aa4682a6fa2bc', '3e6ace5810469a62', '426adf9d63ecaa73']
+marlin_moe_routed            u16  k15-nok1     eager 0/2 graph 0/2 e==g 0/2 finite 2/2 shas ['336aa4682a6fa2bc', '3e6ace5810469a62', '426adf9d63ecaa73']
+marlin_moe_routed            u32  stock        eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['1f0fc66398be2904']
+marlin_moe_routed            u32  integration  eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['1f0fc66398be2904']
+marlin_moe_routed            u32  k15          eager 0/3 graph 0/3 e==g 0/3 finite 3/3 shas ['38e99969e7fe2eda', '4de14ee89ea1ddaa', '6e57a39aa4a9d4f3', 'd0885046584c1b6c', 'e16d842fff396140', 'f531c3c96b565d2a']
+marlin_moe_routed            u32  k15-nok1     eager 0/2 graph 0/2 e==g 0/2 finite 2/2 shas ['6e57a39aa4a9d4f3', 'd7e258f7ee5f13b0', 'f4c74b6a1309ee6b']
+marlin_experts_prefill_canon u1   stock        eager 2/2 graph 2/2 e==g 2/2 finite 2/2 shas ['4437dedcb9df87cd']
+marlin_experts_prefill_canon u1   integration  eager 2/2 graph 2/2 e==g 2/2 finite 2/2 shas ['4437dedcb9df87cd']
+marlin_experts_prefill_canon u1   k15          eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['4437dedcb9df87cd']
+marlin_experts_prefill_canon u1   k15-nok1     eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['4437dedcb9df87cd']
+marlin_experts_prefill_canon u4   stock        eager 2/2 graph 2/2 e==g 2/2 finite 2/2 shas ['a8d74bb267870eef']
+marlin_experts_prefill_canon u4   integration  eager 2/2 graph 2/2 e==g 2/2 finite 2/2 shas ['a8d74bb267870eef']
+marlin_experts_prefill_canon u4   k15          eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['a8d74bb267870eef']
+marlin_experts_prefill_canon u4   k15-nok1     eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['a8d74bb267870eef']
+marlin_experts_prefill_canon u16  stock        eager 2/2 graph 2/2 e==g 2/2 finite 2/2 shas ['352b40ceba51f11d']
+marlin_experts_prefill_canon u16  integration  eager 2/2 graph 2/2 e==g 2/2 finite 2/2 shas ['352b40ceba51f11d']
+marlin_experts_prefill_canon u16  k15          eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['352b40ceba51f11d']
+marlin_experts_prefill_canon u16  k15-nok1     eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['352b40ceba51f11d']
+marlin_experts_prefill_canon u32  stock        eager 2/2 graph 2/2 e==g 2/2 finite 2/2 shas ['7c3db2607d963e22']
+marlin_experts_prefill_canon u32  integration  eager 2/2 graph 2/2 e==g 2/2 finite 2/2 shas ['7c3db2607d963e22']
+marlin_experts_prefill_canon u32  k15          eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['7c3db2607d963e22']
+marlin_experts_prefill_canon u32  k15-nok1     eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['7c3db2607d963e22']
+moe_routed_experts           u1   stock        eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['8821e2a4d961f74a']
+moe_routed_experts           u1   integration  eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['8821e2a4d961f74a']
+moe_routed_experts           u1   k15          eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['8821e2a4d961f74a']
+moe_routed_experts           u1   k15-nok1     eager 2/2 graph 2/2 e==g 2/2 finite 2/2 shas ['8821e2a4d961f74a']
+moe_routed_experts           u4   stock        eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['1162a0657f936245']
+moe_routed_experts           u4   integration  eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['1162a0657f936245']
+moe_routed_experts           u4   k15          eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['1162a0657f936245']
+moe_routed_experts           u4   k15-nok1     eager 2/2 graph 2/2 e==g 2/2 finite 2/2 shas ['1162a0657f936245']
+moe_routed_experts           u16  stock        eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['cef41d02da127c10']
+moe_routed_experts           u16  integration  eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['cef41d02da127c10']
+moe_routed_experts           u16  k15          eager 0/3 graph 0/3 e==g 3/3 finite 3/3 shas ['02327fde51f46e1e']
+moe_routed_experts           u16  k15-nok1     eager 0/2 graph 0/2 e==g 2/2 finite 2/2 shas ['02327fde51f46e1e']
+moe_routed_experts           u32  stock        eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['dc8bef2c2eb81515']
+moe_routed_experts           u32  integration  eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['dc8bef2c2eb81515']
+moe_routed_experts           u32  k15          eager 0/3 graph 0/3 e==g 3/3 finite 3/3 shas ['fe82144e868616e1']
+moe_routed_experts           u32  k15-nok1     eager 0/2 graph 0/2 e==g 2/2 finite 2/2 shas ['fe82144e868616e1']
+marlin_moe_routed_canon      u1   stock        eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['490f01f484563798']
+marlin_moe_routed_canon      u1   integration  eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['490f01f484563798']
+marlin_moe_routed_canon      u1   k15          eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['490f01f484563798']
+marlin_moe_routed_canon      u1   k15-nok1     eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['490f01f484563798']
+marlin_moe_routed_canon      u4   stock        eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['c2b0f5c52e399181']
+marlin_moe_routed_canon      u4   integration  eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['c2b0f5c52e399181']
+marlin_moe_routed_canon      u4   k15          eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['c2b0f5c52e399181']
+marlin_moe_routed_canon      u4   k15-nok1     eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['c2b0f5c52e399181']
+marlin_moe_routed_canon      u16  stock        eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['987e9dc60acc34f2']
+marlin_moe_routed_canon      u16  integration  eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['987e9dc60acc34f2']
+marlin_moe_routed_canon      u16  k15          eager 0/3 graph 0/3 e==g 3/3 finite 3/3 shas ['426adf9d63ecaa73']
+marlin_moe_routed_canon      u16  k15-nok1     eager 0/3 graph 0/3 e==g 3/3 finite 3/3 shas ['426adf9d63ecaa73']
+marlin_moe_routed_canon      u32  stock        eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['1f0fc66398be2904']
+marlin_moe_routed_canon      u32  integration  eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['1f0fc66398be2904']
+marlin_moe_routed_canon      u32  k15          eager 0/3 graph 0/3 e==g 3/3 finite 3/3 shas ['9388a4887f3e75b7']
+marlin_moe_routed_canon      u32  k15-nok1     eager 0/3 graph 0/3 e==g 3/3 finite 3/3 shas ['9388a4887f3e75b7']
+marlin_experts_prefill       u1   stock        eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['4437dedcb9df87cd']
+marlin_experts_prefill       u1   integration  eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['4437dedcb9df87cd']
+marlin_experts_prefill       u1   k15          eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['4437dedcb9df87cd']
+marlin_experts_prefill       u1   k15-nok1     eager 2/2 graph 2/2 e==g 2/2 finite 2/2 shas ['4437dedcb9df87cd']
+marlin_experts_prefill       u4   stock        eager 0/1 graph 0/1 e==g 0/1 finite 1/1 shas ['2b0929a61c516156', '4bc22a6d7e9481dc']
+marlin_experts_prefill       u4   integration  eager 0/3 graph 0/3 e==g 0/3 finite 3/3 shas ['08264088875c34f0', '1e555ab2f64d70d0', '3af8bbbb46f58a70', '4a55bea83e4bff0b', '8f52ed92ff1f48c1', 'f3fef75b7f5a7609']
+marlin_experts_prefill       u4   k15          eager 0/3 graph 0/3 e==g 0/3 finite 3/3 shas ['2f6dc78439232d1a', '31f73b23d9f4cc6e', '4c9d16cdd0a47675', 'c82a4c16798e1ba3', 'f921ae8c88d19089', 'f9ba5cf0d103b7a8']
+marlin_experts_prefill       u4   k15-nok1     eager 0/2 graph 0/2 e==g 0/2 finite 2/2 shas ['94e6f22043711f93', 'ad7f587468e55d9f', 'd01c4bae64e01761', 'e964c605a8e64504']
+marlin_experts_prefill       u16  stock        eager 0/1 graph 0/1 e==g 0/1 finite 1/1 shas ['343b642e1a71ef31', 'bc93009cc5a8a0dd']
+marlin_experts_prefill       u16  integration  eager 0/3 graph 0/3 e==g 0/3 finite 3/3 shas ['245c8981f69ee6c8', '6a01b6b8e5ead4af', '83d08ad888e9eb0a', '9ad97826e1d5fef0', 'a6cb4bb2c2ea92a7', 'f3a753ca9e0c787a']
+marlin_experts_prefill       u16  k15          eager 0/3 graph 0/3 e==g 0/3 finite 3/3 shas ['010be62349de3aa7', '12c26bab50c8f423', '1b5c375cd5e100f5', '3af8565162d4dcc4', 'a342977693f41fa9', 'b0123682a29733f0']
+marlin_experts_prefill       u16  k15-nok1     eager 0/2 graph 0/2 e==g 0/2 finite 2/2 shas ['09258e6f39202cba', '4d477499bf20c7cb', 'ba3cec682ed74c53', 'e304e24be9675476']
+marlin_experts_prefill       u32  stock        eager 0/1 graph 0/1 e==g 0/1 finite 1/1 shas ['285bebc4999d28b8', 'ecb055ce81950bc5']
+marlin_experts_prefill       u32  integration  eager 0/3 graph 0/3 e==g 0/3 finite 3/3 shas ['05c1e8c0b6dd14f2', '1b1384858ea84e3a', '71f51a221971e844', 'd3dafe08abd8e78e', 'eb76f421c01208cf', 'f0ad630215854c45']
+marlin_experts_prefill       u32  k15          eager 0/3 graph 0/3 e==g 0/3 finite 3/3 shas ['240acb3b23fb8304', '74e0332791c28898', '7aaafb2d840cc2bb', '8916995156d3378f', 'd4cca8a14905d3a6', 'e97e670c95850dbf']
+marlin_experts_prefill       u32  k15-nok1     eager 0/2 graph 0/2 e==g 0/2 finite 2/2 shas ['043d70326f7d652e', '63b78344d72c60d9', '8b86deea190c29de', 'ec3a05da013bfa8a']
+moe_routed_experts_canon     u1   stock        eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['8821e2a4d961f74a']
+moe_routed_experts_canon     u1   integration  eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['8821e2a4d961f74a']
+moe_routed_experts_canon     u1   k15          eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['8821e2a4d961f74a']
+moe_routed_experts_canon     u1   k15-nok1     eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['8821e2a4d961f74a']
+moe_routed_experts_canon     u4   stock        eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['1162a0657f936245']
+moe_routed_experts_canon     u4   integration  eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['1162a0657f936245']
+moe_routed_experts_canon     u4   k15          eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['1162a0657f936245']
+moe_routed_experts_canon     u4   k15-nok1     eager 3/3 graph 3/3 e==g 3/3 finite 3/3 shas ['1162a0657f936245']
+moe_routed_experts_canon     u16  stock        eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['cef41d02da127c10']
+moe_routed_experts_canon     u16  integration  eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['cef41d02da127c10']
+moe_routed_experts_canon     u16  k15          eager 0/3 graph 0/3 e==g 3/3 finite 3/3 shas ['02327fde51f46e1e']
+moe_routed_experts_canon     u16  k15-nok1     eager 0/3 graph 0/3 e==g 3/3 finite 3/3 shas ['02327fde51f46e1e']
+moe_routed_experts_canon     u32  stock        eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['dc8bef2c2eb81515']
+moe_routed_experts_canon     u32  integration  eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['dc8bef2c2eb81515']
+moe_routed_experts_canon     u32  k15          eager 0/3 graph 0/3 e==g 3/3 finite 3/3 shas ['fe82144e868616e1']
+moe_routed_experts_canon     u32  k15-nok1     eager 0/3 graph 0/3 e==g 3/3 finite 3/3 shas ['fe82144e868616e1']
+attn_decode_metadata         u1   k15          eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['de73b22cfd4a5c23']
+attn_decode_metadata         u4   k15          eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['38c6f63e5d2ce84f']
+attn_decode_metadata         u16  k15          eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['a6128d6537d39350']
+attn_decode_metadata         u32  k15          eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['6f09dd152542d9f8']
+attn_decode_metadata_short   u1   k15          eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['751ba1bcaa087852']
+attn_decode_metadata_short   u4   k15          eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['bd4ec015492bf06c']
+attn_decode_metadata_short   u16  k15          eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['9a80a382f8be7d99']
+attn_decode_metadata_short   u32  k15          eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['cf861caf06f63d90']
+attn_decode_metadata_long    u1   k15          eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['88eccf03aa00ae0a']
+attn_decode_metadata_long    u4   k15          eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['7e9cd4cf0175b613']
+attn_decode_metadata_long    u16  k15          eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['75ac10eaa8499632']
+attn_decode_metadata_long    u32  k15          eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['2f835d56a1c6f63c']
+attn_decode_metadata_reuse   u1   k15          eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['f1950170cc42d685']
+attn_decode_metadata_reuse   u4   k15          eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['04e20826bbf08613']
+attn_decode_metadata_reuse   u16  k15          eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['6d46c2fcf3197e5c']
+attn_decode_metadata_reuse   u32  k15          eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['b65579c8f9a781b2']
+verify_input_load            u1   k15          eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['0b970782eef3da5a']
+verify_input_load            u4   k15          eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['3c101faf1b944ee8']
+verify_input_load            u16  k15          eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['d344302268ca964c']
+verify_input_load            u32  k15          eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['eddb6c7ee9572808']
+attn_qk_kv_store             u1   k15          eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['c6e1f5e89a4a901a']
+attn_qk_kv_store             u4   k15          eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['09277320033d3832']
+attn_qk_kv_store             u16  k15          eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['bfd1d452bac3eade']
+attn_qk_kv_store             u32  k15          eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['84098cad8c8ebd4a']
+attn_qk_kv_store_exhaustive  u1   k15          eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['c74916f587c1f98f']
+attn_qk_kv_store_exhaustive  u4   k15          eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['c74916f587c1f98f']
+attn_qk_kv_store_exhaustive  u16  k15          eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['c74916f587c1f98f']
+attn_qk_kv_store_exhaustive  u32  k15          eager 1/1 graph 1/1 e==g 1/1 finite 1/1 shas ['c74916f587c1f98f']
+
+K1 INTERACTION: k15 vs k15-nok1 (reproducible = one sha over all runs, eager and graph)
+marlin_experts               u1   k15 n=3 nok1 n=2: EQUAL
+marlin_experts               u4   k15 n=3 nok1 n=2: EQUAL
+marlin_experts               u16  k15 n=3 nok1 n=2: EQUAL
+marlin_experts               u32  k15 n=3 nok1 n=2: EQUAL
+marlin_experts_bigbatch      u1   k15 n=3 nok1 n=2: not reproducible (k15 4 shas / 6 samples, nok1 2 / 4); common 2
+marlin_experts_bigbatch      u4   k15 n=3 nok1 n=2: not reproducible (k15 6 shas / 6 samples, nok1 4 / 4); common 0
+marlin_experts_bigbatch      u16  k15 n=3 nok1 n=2: not reproducible (k15 6 shas / 6 samples, nok1 4 / 4); common 0
+marlin_experts_bigbatch      u32  k15 n=3 nok1 n=2: EQUAL
+marlin_experts_midbatch      u1   k15 n=3 nok1 n=2: EQUAL
+marlin_experts_midbatch      u4   k15 n=3 nok1 n=2: EQUAL
+marlin_experts_midbatch      u16  k15 n=3 nok1 n=2: EQUAL
+marlin_experts_midbatch      u32  k15 n=3 nok1 n=2: EQUAL
+marlin_experts_bigbatch_canon u1   k15 n=3 nok1 n=3: EQUAL
+marlin_experts_bigbatch_canon u4   k15 n=3 nok1 n=3: EQUAL
+marlin_experts_bigbatch_canon u16  k15 n=3 nok1 n=3: EQUAL
+marlin_experts_bigbatch_canon u32  k15 n=3 nok1 n=3: EQUAL
+marlin_moe_routed            u1   k15 n=3 nok1 n=2: EQUAL
+marlin_moe_routed            u4   k15 n=3 nok1 n=2: EQUAL
+marlin_moe_routed            u16  k15 n=3 nok1 n=2: not reproducible (k15 4 shas / 6 samples, nok1 3 / 4); common 3
+marlin_moe_routed            u32  k15 n=3 nok1 n=2: not reproducible (k15 6 shas / 6 samples, nok1 3 / 4); common 1
+marlin_experts_prefill_canon u1   k15 n=3 nok1 n=3: EQUAL
+marlin_experts_prefill_canon u4   k15 n=3 nok1 n=3: EQUAL
+marlin_experts_prefill_canon u16  k15 n=3 nok1 n=3: EQUAL
+marlin_experts_prefill_canon u32  k15 n=3 nok1 n=3: EQUAL
+moe_routed_experts           u1   k15 n=3 nok1 n=2: EQUAL
+moe_routed_experts           u4   k15 n=3 nok1 n=2: EQUAL
+moe_routed_experts           u16  k15 n=3 nok1 n=2: EQUAL
+moe_routed_experts           u32  k15 n=3 nok1 n=2: EQUAL
+marlin_moe_routed_canon      u1   k15 n=3 nok1 n=3: EQUAL
+marlin_moe_routed_canon      u4   k15 n=3 nok1 n=3: EQUAL
+marlin_moe_routed_canon      u16  k15 n=3 nok1 n=3: EQUAL
+marlin_moe_routed_canon      u32  k15 n=3 nok1 n=3: EQUAL
+marlin_experts_prefill       u1   k15 n=3 nok1 n=2: EQUAL
+marlin_experts_prefill       u4   k15 n=3 nok1 n=2: not reproducible (k15 6 shas / 6 samples, nok1 4 / 4); common 0
+marlin_experts_prefill       u16  k15 n=3 nok1 n=2: not reproducible (k15 6 shas / 6 samples, nok1 4 / 4); common 0
+marlin_experts_prefill       u32  k15 n=3 nok1 n=2: not reproducible (k15 6 shas / 6 samples, nok1 4 / 4); common 0
+moe_routed_experts_canon     u1   k15 n=3 nok1 n=3: EQUAL
+moe_routed_experts_canon     u4   k15 n=3 nok1 n=3: EQUAL
+moe_routed_experts_canon     u16  k15 n=3 nok1 n=3: EQUAL
+moe_routed_experts_canon     u32  k15 n=3 nok1 n=3: EQUAL
+
+OBSERVED GEMM ARGS
+('marlin_experts_bigbatch', 1, 'integration') marlin_experts_bigbatch: users=1 tokens=176 rows_per_local_expert min=1 max=9 over8=2 over16=0 gemm_calls=[{'moe_block_size': 64, 'size_m': 176, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 64, 'size_m': 1408, 'is_ep': True, 'expert_ids_are_sorted': True}]
+('marlin_experts_bigbatch', 1, 'k15') marlin_experts_bigbatch: users=1 tokens=176 rows_per_local_expert min=1 max=9 over8=2 over16=0 gemm_calls=[{'moe_block_size': 8, 'size_m': 176, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 1408, 'is_ep': True, 'expert_ids_are_sorted': True}]
+('marlin_experts_bigbatch', 1, 'k15-nok1') marlin_experts_bigbatch: users=1 tokens=176 rows_per_local_expert min=1 max=9 over8=2 over16=0 gemm_calls=[{'moe_block_size': 8, 'size_m': 176, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 1408, 'is_ep': True, 'expert_ids_are_sorted': True}]
+('marlin_experts_bigbatch', 1, 'stock') marlin_experts_bigbatch: users=1 tokens=176 rows_per_local_expert min=1 max=9 over8=2 over16=0 gemm_calls=[{'moe_block_size': 64, 'size_m': 176, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 64, 'size_m': 1408, 'is_ep': True, 'expert_ids_are_sorted': True}]
+('marlin_experts_bigbatch', 4, 'integration') marlin_experts_bigbatch: users=4 tokens=208 rows_per_local_expert min=3 max=12 over8=9 over16=0 gemm_calls=[{'moe_block_size': 64, 'size_m': 208, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 64, 'size_m': 1664, 'is_ep': True, 'expert_ids_are_sorted': True}]
+('marlin_experts_bigbatch', 4, 'k15') marlin_experts_bigbatch: users=4 tokens=208 rows_per_local_expert min=3 max=12 over8=9 over16=0 gemm_calls=[{'moe_block_size': 8, 'size_m': 208, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 1664, 'is_ep': True, 'expert_ids_are_sorted': True}]
+('marlin_experts_bigbatch', 4, 'k15-nok1') marlin_experts_bigbatch: users=4 tokens=208 rows_per_local_expert min=3 max=12 over8=9 over16=0 gemm_calls=[{'moe_block_size': 8, 'size_m': 208, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 1664, 'is_ep': True, 'expert_ids_are_sorted': True}]
+('marlin_experts_bigbatch', 4, 'stock') marlin_experts_bigbatch: users=4 tokens=208 rows_per_local_expert min=3 max=12 over8=9 over16=0 gemm_calls=[{'moe_block_size': 64, 'size_m': 208, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 64, 'size_m': 1664, 'is_ep': True, 'expert_ids_are_sorted': True}]
+('marlin_experts_bigbatch', 16, 'integration') marlin_experts_bigbatch: users=16 tokens=224 rows_per_local_expert min=2 max=12 over8=6 over16=0 gemm_calls=[{'moe_block_size': 64, 'size_m': 224, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 64, 'size_m': 1792, 'is_ep': True, 'expert_ids_are_sorted': True}]
+('marlin_experts_bigbatch', 16, 'k15') marlin_experts_bigbatch: users=16 tokens=224 rows_per_local_expert min=2 max=12 over8=6 over16=0 gemm_calls=[{'moe_block_size': 8, 'size_m': 224, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 1792, 'is_ep': True, 'expert_ids_are_sorted': True}]
+('marlin_experts_bigbatch', 16, 'k15-nok1') marlin_experts_bigbatch: users=16 tokens=224 rows_per_local_expert min=2 max=12 over8=6 over16=0 gemm_calls=[{'moe_block_size': 8, 'size_m': 224, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 1792, 'is_ep': True, 'expert_ids_are_sorted': True}]
+('marlin_experts_bigbatch', 16, 'stock') marlin_experts_bigbatch: users=16 tokens=224 rows_per_local_expert min=2 max=12 over8=6 over16=0 gemm_calls=[{'moe_block_size': 64, 'size_m': 224, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 64, 'size_m': 1792, 'is_ep': True, 'expert_ids_are_sorted': True}]
+('marlin_experts_bigbatch', 32, 'integration') marlin_experts_bigbatch: users=32 tokens=240 rows_per_local_expert min=3 max=13 over8=11 over16=0 gemm_calls=[{'moe_block_size': 64, 'size_m': 240, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 64, 'size_m': 1920, 'is_ep': True, 'expert_ids_are_sorted': True}]
+('marlin_experts_bigbatch', 32, 'k15') marlin_experts_bigbatch: users=32 tokens=240 rows_per_local_expert min=3 max=13 over8=11 over16=0 gemm_calls=[{'moe_block_size': 16, 'size_m': 240, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 16, 'size_m': 1920, 'is_ep': True, 'expert_ids_are_sorted': True}]
+('marlin_experts_bigbatch', 32, 'k15-nok1') marlin_experts_bigbatch: users=32 tokens=240 rows_per_local_expert min=3 max=13 over8=11 over16=0 gemm_calls=[{'moe_block_size': 16, 'size_m': 240, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 16, 'size_m': 1920, 'is_ep': True, 'expert_ids_are_sorted': True}]
+('marlin_experts_bigbatch', 32, 'stock') marlin_experts_bigbatch: users=32 tokens=240 rows_per_local_expert min=3 max=13 over8=11 over16=0 gemm_calls=[{'moe_block_size': 64, 'size_m': 240, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 64, 'size_m': 1920, 'is_ep': True, 'expert_ids_are_sorted': True}]
+('marlin_experts_bigbatch_canon', 1, 'integration') marlin_experts_bigbatch_canon: users=1 canonical_tables=[((176, 8), 64, 256)]
+('marlin_experts_bigbatch_canon', 1, 'k15') marlin_experts_bigbatch_canon: users=1 canonical_tables=[((176, 8), 8, 256)]
+('marlin_experts_bigbatch_canon', 1, 'k15-nok1') marlin_experts_bigbatch_canon: users=1 canonical_tables=[((176, 8), 8, 256)]
+('marlin_experts_bigbatch_canon', 1, 'stock') marlin_experts_bigbatch_canon: users=1 canonical_tables=[((176, 8), 64, 256)]
+('marlin_experts_bigbatch_canon', 4, 'integration') marlin_experts_bigbatch_canon: users=4 canonical_tables=[((208, 8), 64, 256)]
+('marlin_experts_bigbatch_canon', 4, 'k15') marlin_experts_bigbatch_canon: users=4 canonical_tables=[((208, 8), 8, 256)]
+('marlin_experts_bigbatch_canon', 4, 'k15-nok1') marlin_experts_bigbatch_canon: users=4 canonical_tables=[((208, 8), 8, 256)]
+('marlin_experts_bigbatch_canon', 4, 'stock') marlin_experts_bigbatch_canon: users=4 canonical_tables=[((208, 8), 64, 256)]
+('marlin_experts_bigbatch_canon', 16, 'integration') marlin_experts_bigbatch_canon: users=16 canonical_tables=[((224, 8), 64, 256)]
+('marlin_experts_bigbatch_canon', 16, 'k15') marlin_experts_bigbatch_canon: users=16 canonical_tables=[((224, 8), 8, 256)]
+('marlin_experts_bigbatch_canon', 16, 'k15-nok1') marlin_experts_bigbatch_canon: users=16 canonical_tables=[((224, 8), 8, 256)]
+('marlin_experts_bigbatch_canon', 16, 'stock') marlin_experts_bigbatch_canon: users=16 canonical_tables=[((224, 8), 64, 256)]
+('marlin_experts_bigbatch_canon', 32, 'integration') marlin_experts_bigbatch_canon: users=32 canonical_tables=[((240, 8), 64, 256)]
+('marlin_experts_bigbatch_canon', 32, 'k15') marlin_experts_bigbatch_canon: users=32 canonical_tables=[((240, 8), 16, 256)]
+('marlin_experts_bigbatch_canon', 32, 'k15-nok1') marlin_experts_bigbatch_canon: users=32 canonical_tables=[((240, 8), 16, 256)]
+('marlin_experts_bigbatch_canon', 32, 'stock') marlin_experts_bigbatch_canon: users=32 canonical_tables=[((240, 8), 64, 256)]
+('marlin_experts_midbatch', 1, 'integration') marlin_experts_midbatch: users=1 tokens=64 gemm_calls=[{'moe_block_size': 32, 'size_m': 64, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 32, 'size_m': 512, 'is_ep': True, 'expert_ids_are_sorted': True}]
+('marlin_experts_midbatch', 1, 'k15') marlin_experts_midbatch: users=1 tokens=64 gemm_calls=[{'moe_block_size': 8, 'size_m': 64, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 512, 'is_ep': True, 'expert_ids_are_sorted': True}]
+('marlin_experts_midbatch', 1, 'k15-nok1') marlin_experts_midbatch: users=1 tokens=64 gemm_calls=[{'moe_block_size': 8, 'size_m': 64, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 512, 'is_ep': True, 'expert_ids_are_sorted': True}]
+('marlin_experts_midbatch', 1, 'stock') marlin_experts_midbatch: users=1 tokens=64 gemm_calls=[{'moe_block_size': 32, 'size_m': 64, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 32, 'size_m': 512, 'is_ep': True, 'expert_ids_are_sorted': True}]
+('marlin_experts_midbatch', 4, 'integration') marlin_experts_midbatch: users=4 tokens=80 gemm_calls=[{'moe_block_size': 32, 'size_m': 80, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 32, 'size_m': 640, 'is_ep': True, 'expert_ids_are_sorted': True}]
+('marlin_experts_midbatch', 4, 'k15') marlin_experts_midbatch: users=4 tokens=80 gemm_calls=[{'moe_block_size': 8, 'size_m': 80, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 640, 'is_ep': True, 'expert_ids_are_sorted': True}]
+('marlin_experts_midbatch', 4, 'k15-nok1') marlin_experts_midbatch: users=4 tokens=80 gemm_calls=[{'moe_block_size': 8, 'size_m': 80, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 640, 'is_ep': True, 'expert_ids_are_sorted': True}]
+('marlin_experts_midbatch', 4, 'stock') marlin_experts_midbatch: users=4 tokens=80 gemm_calls=[{'moe_block_size': 32, 'size_m': 80, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 32, 'size_m': 640, 'is_ep': True, 'expert_ids_are_sorted': True}]
+('marlin_experts_midbatch', 16, 'integration') marlin_experts_midbatch: users=16 tokens=96 gemm_calls=[{'moe_block_size': 32, 'size_m': 96, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 32, 'size_m': 768, 'is_ep': True, 'expert_ids_are_sorted': True}]
+('marlin_experts_midbatch', 16, 'k15') marlin_experts_midbatch: users=16 tokens=96 gemm_calls=[{'moe_block_size': 8, 'size_m': 96, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 768, 'is_ep': True, 'expert_ids_are_sorted': True}]
+('marlin_experts_midbatch', 16, 'k15-nok1') marlin_experts_midbatch: users=16 tokens=96 gemm_calls=[{'moe_block_size': 8, 'size_m': 96, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 768, 'is_ep': True, 'expert_ids_are_sorted': True}]
+('marlin_experts_midbatch', 16, 'stock') marlin_experts_midbatch: users=16 tokens=96 gemm_calls=[{'moe_block_size': 32, 'size_m': 96, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 32, 'size_m': 768, 'is_ep': True, 'expert_ids_are_sorted': True}]
+('marlin_experts_midbatch', 32, 'integration') marlin_experts_midbatch: users=32 tokens=112 gemm_calls=[{'moe_block_size': 32, 'size_m': 112, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 32, 'size_m': 896, 'is_ep': True, 'expert_ids_are_sorted': True}]
+('marlin_experts_midbatch', 32, 'k15') marlin_experts_midbatch: users=32 tokens=112 gemm_calls=[{'moe_block_size': 8, 'size_m': 112, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 896, 'is_ep': True, 'expert_ids_are_sorted': True}]
+('marlin_experts_midbatch', 32, 'k15-nok1') marlin_experts_midbatch: users=32 tokens=112 gemm_calls=[{'moe_block_size': 8, 'size_m': 112, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 8, 'size_m': 896, 'is_ep': True, 'expert_ids_are_sorted': True}]
+('marlin_experts_midbatch', 32, 'stock') marlin_experts_midbatch: users=32 tokens=112 gemm_calls=[{'moe_block_size': 32, 'size_m': 112, 'is_ep': True, 'expert_ids_are_sorted': True}, {'moe_block_size': 32, 'size_m': 896, 'is_ep': True, 'expert_ids_are_sorted': True}]
+('marlin_experts_prefill_canon', 1, 'integration') marlin_experts_prefill_canon: users=1 canonical_tables=[((512, 8), 64, 256)]
+('marlin_experts_prefill_canon', 1, 'k15') marlin_experts_prefill_canon: users=1 canonical_tables=[((512, 8), 32, 256)]
+('marlin_experts_prefill_canon', 1, 'k15-nok1') marlin_experts_prefill_canon: users=1 canonical_tables=[((512, 8), 32, 256)]
+('marlin_experts_prefill_canon', 1, 'stock') marlin_experts_prefill_canon: users=1 canonical_tables=[((512, 8), 64, 256)]
+('marlin_experts_prefill_canon', 4, 'integration') marlin_experts_prefill_canon: users=4 canonical_tables=[((2048, 8), 64, 256)]
+('marlin_experts_prefill_canon', 4, 'k15') marlin_experts_prefill_canon: users=4 canonical_tables=[((2048, 8), 64, 256)]
+('marlin_experts_prefill_canon', 4, 'k15-nok1') marlin_experts_prefill_canon: users=4 canonical_tables=[((2048, 8), 64, 256)]
+('marlin_experts_prefill_canon', 4, 'stock') marlin_experts_prefill_canon: users=4 canonical_tables=[((2048, 8), 64, 256)]
+('marlin_experts_prefill_canon', 16, 'integration') marlin_experts_prefill_canon: users=16 canonical_tables=[((8192, 8), 64, 256)]
+('marlin_experts_prefill_canon', 16, 'k15') marlin_experts_prefill_canon: users=16 canonical_tables=[((8192, 8), 64, 256)]
+('marlin_experts_prefill_canon', 16, 'k15-nok1') marlin_experts_prefill_canon: users=16 canonical_tables=[((8192, 8), 64, 256)]
+('marlin_experts_prefill_canon', 16, 'stock') marlin_experts_prefill_canon: users=16 canonical_tables=[((8192, 8), 64, 256)]
+('marlin_experts_prefill_canon', 32, 'integration') marlin_experts_prefill_canon: users=32 canonical_tables=[((16384, 8), 64, 256)]
+('marlin_experts_prefill_canon', 32, 'k15') marlin_experts_prefill_canon: users=32 canonical_tables=[((16384, 8), 64, 256)]
+('marlin_experts_prefill_canon', 32, 'k15-nok1') marlin_experts_prefill_canon: users=32 canonical_tables=[((16384, 8), 64, 256)]
+('marlin_experts_prefill_canon', 32, 'stock') marlin_experts_prefill_canon: users=32 canonical_tables=[((16384, 8), 64, 256)]
+
+TIMING median of run medians (us) [min-max] n; speedup = integration/k15 - 1
+marlin_experts               u1   graph: int   147.47 [147.3-147.6] n=3 rng 0.17% | k15   147.85 [147.7-148.2] n=3 rng 0.34% | -0.3% save -0.4us | stock 151.68 (k15 vs stock +2.6%, +3.8us) | nok1 152.05
+marlin_experts               u4   graph: int   313.52 [313.4-313.9] n=3 rng 0.17% | k15   298.46 [298.0-299.7] n=3 rng 0.57% | +5.0% save +15.1us | stock 321.28 (k15 vs stock +7.6%, +22.8us) | nok1 311.98
+marlin_experts               u16  graph: int   617.80 [616.5-619.2] n=3 rng 0.43% | k15   373.32 [373.3-373.5] n=3 rng 0.05% | +65.5% save +244.5us | stock 647.63 (k15 vs stock +73.5%, +274.3us) | nok1 402.47
+marlin_experts               u32  graph: int   751.08 [751.0-751.2] n=3 rng 0.02% | k15   398.07 [397.9-399.4] n=3 rng 0.38% | +88.7% save +353.0us | stock 808.52 (k15 vs stock +103.1%, +410.4us) | nok1 421.75
+marlin_experts               u1   eager: int   325.95 [321.4-334.9] n=3 rng 4.15% | k15   324.22 [320.6-326.9] n=3 rng 1.92% | +0.5% save +1.7us | stock 323.77 (k15 vs stock -0.1%, -0.5us) | nok1 330.53
+marlin_experts               u4   eager: int   494.89 [487.3-497.1] n=3 rng 1.99% | k15   465.92 [465.4-471.4] n=3 rng 1.29% | +6.2% save +29.0us | stock 493.44 (k15 vs stock +5.9%, +27.5us) | nok1 488.85
+marlin_experts               u16  eager: int   795.67 [793.0-796.1] n=3 rng 0.39% | k15   546.12 [544.5-547.8] n=3 rng 0.60% | +45.7% save +249.5us | stock 825.59 (k15 vs stock +51.2%, +279.5us) | nok1 581.32
+marlin_experts               u32  eager: int   929.22 [922.4-931.5] n=3 rng 0.98% | k15   574.93 [573.5-577.4] n=3 rng 0.68% | +61.6% save +354.3us | stock 986.53 (k15 vs stock +71.6%, +411.6us) | nok1 593.34
+marlin_experts_bigbatch      u1   graph: int   745.89 [745.3-747.5] n=3 rng 0.29% | k15   394.01 [393.4-394.8] n=3 rng 0.34% | +89.3% save +351.9us | stock 805.80 (k15 vs stock +104.5%, +411.8us) | nok1 427.98
+marlin_experts_bigbatch      u4   graph: int   751.52 [750.0-752.0] n=3 rng 0.27% | k15   466.13 [465.1-466.5] n=3 rng 0.30% | +61.2% save +285.4us | stock 808.40 (k15 vs stock +73.4%, +342.3us) | nok1 508.61
+marlin_experts_bigbatch      u16  graph: int   750.30 [747.9-752.9] n=3 rng 0.67% | k15   435.68 [435.6-435.7] n=3 rng 0.03% | +72.2% save +314.6us | stock 804.45 (k15 vs stock +84.6%, +368.8us) | nok1 481.10
+marlin_experts_bigbatch      u32  graph: int   750.91 [750.7-751.7] n=3 rng 0.13% | k15   398.12 [398.1-400.1] n=3 rng 0.51% | +88.6% save +352.8us | stock 810.06 (k15 vs stock +103.5%, +411.9us) | nok1 419.59
+marlin_experts_bigbatch      u1   eager: int   927.50 [922.3-937.6] n=3 rng 1.65% | k15   568.95 [568.6-576.0] n=3 rng 1.30% | +63.0% save +358.5us | stock 987.55 (k15 vs stock +73.6%, +418.6us) | nok1 600.53
+marlin_experts_bigbatch      u4   eager: int   931.85 [930.2-941.8] n=3 rng 1.25% | k15   638.81 [636.7-645.6] n=3 rng 1.40% | +45.9% save +293.0us | stock 980.96 (k15 vs stock +53.6%, +342.2us) | nok1 678.42
+marlin_experts_bigbatch      u16  eager: int   929.89 [927.7-945.7] n=3 rng 1.93% | k15   609.41 [606.4-625.3] n=3 rng 3.09% | +52.6% save +320.5us | stock 982.54 (k15 vs stock +61.2%, +373.1us) | nok1 660.68
+marlin_experts_bigbatch      u32  eager: int   932.26 [926.4-940.6] n=3 rng 1.53% | k15   579.15 [578.3-581.9] n=3 rng 0.61% | +61.0% save +353.1us | stock 992.20 (k15 vs stock +71.3%, +413.1us) | nok1 595.46
+marlin_experts_midbatch      u1   graph: int   479.61 [479.4-481.4] n=3 rng 0.41% | k15   350.98 [350.7-351.7] n=3 rng 0.27% | +36.6% save +128.6us | stock 496.61 (k15 vs stock +41.5%, +145.6us) | nok1 372.34
+marlin_experts_midbatch      u4   graph: int   508.31 [507.1-508.8] n=3 rng 0.32% | k15   371.11 [371.0-372.6] n=3 rng 0.42% | +37.0% save +137.2us | stock 525.24 (k15 vs stock +41.5%, +154.1us) | nok1 394.40
+marlin_experts_midbatch      u16  graph: int   466.67 [466.5-466.8] n=3 rng 0.06% | k15   342.65 [342.5-342.9] n=3 rng 0.11% | +36.2% save +124.0us | stock 483.68 (k15 vs stock +41.2%, +141.0us) | nok1 367.17
+marlin_experts_midbatch      u32  graph: int   482.34 [480.9-482.5] n=3 rng 0.33% | k15   353.78 [353.7-355.4] n=3 rng 0.49% | +36.3% save +128.6us | stock 500.16 (k15 vs stock +41.4%, +146.4us) | nok1 378.89
+marlin_experts_midbatch      u1   eager: int   656.72 [655.2-661.5] n=3 rng 0.95% | k15   526.21 [524.9-529.6] n=3 rng 0.88% | +24.8% save +130.5us | stock 668.32 (k15 vs stock +27.0%, +142.1us) | nok1 543.02
+marlin_experts_midbatch      u4   eager: int   690.08 [681.5-690.6] n=3 rng 1.32% | k15   544.54 [544.2-545.8] n=3 rng 0.30% | +26.7% save +145.5us | stock 710.83 (k15 vs stock +30.5%, +166.3us) | nok1 570.53
+marlin_experts_midbatch      u16  eager: int   642.69 [642.1-646.4] n=3 rng 0.67% | k15   517.84 [517.6-520.0] n=3 rng 0.46% | +24.1% save +124.9us | stock 663.95 (k15 vs stock +28.2%, +146.1us) | nok1 541.33
+marlin_experts_midbatch      u32  eager: int   661.80 [658.1-669.0] n=3 rng 1.63% | k15   527.80 [524.1-533.8] n=3 rng 1.84% | +25.4% save +134.0us | stock 670.71 (k15 vs stock +27.1%, +142.9us) | nok1 545.05
+marlin_moe_routed            u1   graph: int   144.57 [144.5-144.6] n=3 rng 0.10% | k15   144.67 [144.5-144.9] n=3 rng 0.26% | -0.1% save -0.1us | stock 159.06 (k15 vs stock +9.9%, +14.4us) | nok1 147.64
+marlin_moe_routed            u4   graph: int   219.03 [218.8-219.6] n=3 rng 0.35% | k15   210.14 [210.1-210.4] n=3 rng 0.13% | +4.2% save +8.9us | stock 238.19 (k15 vs stock +13.3%, +28.1us) | nok1 218.88
+marlin_moe_routed            u16  graph: int   627.46 [625.8-628.6] n=3 rng 0.45% | k15   407.82 [407.6-408.5] n=3 rng 0.21% | +53.9% save +219.6us | stock 671.89 (k15 vs stock +64.8%, +264.1us) | nok1 436.15
+marlin_moe_routed            u32  graph: int   786.37 [784.4-786.8] n=3 rng 0.29% | k15   450.84 [450.6-452.5] n=3 rng 0.41% | +74.4% save +335.5us | stock 860.88 (k15 vs stock +91.0%, +410.0us) | nok1 472.51
+marlin_moe_routed            u1   eager: int   567.36 [561.3-569.8] n=3 rng 1.49% | k15   563.35 [558.4-588.6] n=3 rng 5.35% | +0.7% save +4.0us | stock 695.44 (k15 vs stock +23.4%, +132.1us) | nok1 562.43
+marlin_moe_routed            u4   eager: int   603.57 [594.7-612.3] n=3 rng 2.91% | k15   599.83 [597.8-601.7] n=3 rng 0.65% | +0.6% save +3.7us | stock 717.12 (k15 vs stock +19.6%, +117.3us) | nok1 590.91
+marlin_moe_routed            u16  eager: int  1020.51 [1016.5-1022.8] n=3 rng 0.62% | k15   800.57 [794.0-800.8] n=3 rng 0.84% | +27.5% save +219.9us | stock 1158.48 (k15 vs stock +44.7%, +357.9us) | nok1 818.66
+marlin_moe_routed            u32  eager: int  1167.13 [1166.2-1168.5] n=3 rng 0.20% | k15   829.29 [828.3-833.9] n=3 rng 0.67% | +40.7% save +337.8us | stock 1348.41 (k15 vs stock +62.6%, +519.1us) | nok1 835.69
+moe_routed_experts           u1   graph: int   171.38 [171.4-171.4] n=3 rng 0.01% | k15   171.33 [171.2-171.3] n=3 rng 0.09% | +0.0% save +0.0us | stock 189.02 (k15 vs stock +10.3%, +17.7us) | nok1 175.66
+moe_routed_experts           u4   graph: int   302.10 [302.0-302.2] n=3 rng 0.08% | k15   288.85 [288.3-289.8] n=3 rng 0.52% | +4.6% save +13.2us | stock 324.64 (k15 vs stock +12.4%, +35.8us) | nok1 300.77
+moe_routed_experts           u16  graph: int   627.02 [626.6-628.0] n=3 rng 0.23% | k15   388.54 [388.2-388.9] n=3 rng 0.16% | +61.4% save +238.5us | stock 673.81 (k15 vs stock +73.4%, +285.3us) | nok1 417.36
+moe_routed_experts           u32  graph: int   783.33 [783.1-784.1] n=3 rng 0.12% | k15   431.14 [431.0-431.3] n=3 rng 0.06% | +81.7% save +352.2us | stock 858.36 (k15 vs stock +99.1%, +427.2us) | nok1 454.13
+moe_routed_experts           u1   eager: int   550.74 [545.0-553.8] n=3 rng 1.60% | k15   555.92 [546.0-569.8] n=3 rng 4.27% | -0.9% save -5.2us | stock 654.50 (k15 vs stock +17.7%, +98.6us) | nok1 546.57
+moe_routed_experts           u4   eager: int   709.42 [692.3-722.2] n=3 rng 4.21% | k15   683.46 [680.5-689.6] n=3 rng 1.33% | +3.8% save +26.0us | stock 788.71 (k15 vs stock +15.4%, +105.2us) | nok1 721.28
+moe_routed_experts           u16  eager: int  1029.56 [1012.9-1037.7] n=3 rng 2.41% | k15   776.68 [769.5-785.5] n=3 rng 2.06% | +32.6% save +252.9us | stock 1161.15 (k15 vs stock +49.5%, +384.5us) | nok1 794.41
+moe_routed_experts           u32  eager: int  1173.37 [1158.2-1176.7] n=3 rng 1.57% | k15   808.69 [808.3-817.0] n=3 rng 1.07% | +45.1% save +364.7us | stock 1331.51 (k15 vs stock +64.7%, +522.8us) | nok1 824.58
+marlin_experts_prefill       u1   graph: int   767.05 [763.5-769.6] n=3 rng 0.80% | k15   529.51 [529.5-529.5] n=3 rng 0.02% | +44.9% save +237.5us | stock 834.11 (k15 vs stock +57.5%, +304.6us) | nok1 556.86
+marlin_experts_prefill       u4   graph: int  1137.74 [1137.6-1144.7] n=3 rng 0.62% | k15  1144.41 [1138.5-1145.9] n=3 rng 0.65% | -0.6% save -6.7us | stock 1254.78 (k15 vs stock +9.6%, +110.4us) | nok1 1262.70
+marlin_experts_prefill       u16  graph: int  3655.41 [3652.4-3687.6] n=3 rng 0.96% | k15  3685.45 [3681.7-3688.2] n=3 rng 0.18% | -0.8% save -30.0us | stock 3975.50 (k15 vs stock +7.9%, +290.1us) | nok1 3971.58
+marlin_experts_prefill       u32  graph: int  7184.79 [7152.8-7185.6] n=3 rng 0.46% | k15  7184.95 [7110.6-7201.9] n=3 rng 1.27% | -0.0% save -0.2us | stock 7732.44 (k15 vs stock +7.6%, +547.5us) | nok1 7682.72
+marlin_experts_prefill       u1   eager: int   946.50 [939.6-955.5] n=3 rng 1.68% | k15   711.55 [699.0-713.1] n=3 rng 1.99% | +33.0% save +235.0us | stock 1006.37 (k15 vs stock +41.4%, +294.8us) | nok1 740.48
+marlin_experts_prefill       u4   eager: int  1305.15 [1297.8-1315.8] n=3 rng 1.39% | k15  1304.67 [1303.7-1315.5] n=3 rng 0.90% | +0.0% save +0.5us | stock 1417.54 (k15 vs stock +8.7%, +112.9us) | nok1 1408.68
+marlin_experts_prefill       u16  eager: int  3761.75 [3755.3-3772.6] n=3 rng 0.46% | k15  3772.29 [3755.2-3772.5] n=3 rng 0.46% | -0.3% save -10.5us | stock 4056.43 (k15 vs stock +7.5%, +284.1us) | nok1 4070.92
+marlin_experts_prefill       u32  eager: int  7224.34 [7221.9-7240.9] n=3 rng 0.26% | k15  7237.14 [7226.7-7249.2] n=3 rng 0.31% | -0.2% save -12.8us | stock 7822.37 (k15 vs stock +8.1%, +585.2us) | nok1 7872.93

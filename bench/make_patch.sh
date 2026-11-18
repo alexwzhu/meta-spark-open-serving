@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Regenerate ~/serving/patch.diff from the `integration` branch and check it against RULES.md.
-#   bench/make_patch.sh [ref]        # ref defaults to `integration` (committed state, not the worktree)
-# Writes to a temp file and replaces patch.diff only when every check passes, so the patch on
+#   bench/make_patch.sh [ref] [out]  # ref defaults to `integration` (committed state, not the worktree);
+#                                    # out defaults to ~/serving/patch.diff
+# Writes to a temp file and replaces the output only when every check passes, so the patch on
 # disk is always a valid one. Exits non-zero on any failure. No GPU, no okc, touches no worktree
 # (the round-trip check uses a throwaway worktree under $TMPDIR, removed on exit).
 set -uo pipefail
@@ -9,7 +10,7 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 REPO="$ROOT/sglang"
 STOCK_WT="$ROOT/wt/stock"
-OUT="$ROOT/patch.diff"
+OUT="${2:-$ROOT/patch.diff}"
 BASE="stock-v0.5.23"
 REF="${1:-integration}"
 SCOPE="python/sglang/"
@@ -18,7 +19,7 @@ MAX_LINE=400
 # Source files and JSON configs only.
 EXT_OK='py|pyi|json|c|cc|cpp|h|hpp|cu|cuh|hip|inl|mu|muh|metal|s'
 
-TMP="$(mktemp "$ROOT/.patch.diff.XXXXXX")"
+TMP="$(mktemp "$(dirname "$OUT")/.patch.diff.XXXXXX")" || { echo "FAIL  cannot write next to $OUT"; exit 2; }
 SCRATCH="$(mktemp -d "${TMPDIR:-/tmp}/make_patch.XXXXXX")"
 cleanup() {
   git -C "$REPO" worktree remove --force "$SCRATCH/wt" >/dev/null 2>&1

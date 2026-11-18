@@ -1,0 +1,8 @@
+('sweep', 'marlin_experts_sweep_fp64', 'wt/stock', 1, 0) rc 0
+('sweep', 'marlin_experts_sweep_fp64', 'wt/stock', 4, 0) rc 0
+('sweep', 'marlin_experts_sweep_fp64', 'wt/stock', 16, 0) rc 0
+('sweep', 'marlin_experts_sweep_fp64', 'wt/stock', 32, 0) rc 0
+('sweep', 'marlin_experts_midbatch_sweep_fp64', 'wt/stock', 1, 0) rc 0
+('sweep', 'marlin_experts_midbatch_sweep_fp64', 'wt/stock', 4, 0) rc 0
+('sweep', 'marlin_experts_midbatch_sweep_fp64', 'wt/stock', 16, 0) rc 0
+('sweep', 'marlin_experts_midbatch_sweep_fp64', 'wt/stock', 32, 0) rc 0
