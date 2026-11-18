@@ -1,5 +1,5 @@
 diff --git a/python/sglang/kernels/ops/attention/metadata.py b/python/sglang/kernels/ops/attention/metadata.py
-index ba48665..d8608d9 100644
+index ba48665..454649b 100644
 --- a/python/sglang/kernels/ops/attention/metadata.py
 +++ b/python/sglang/kernels/ops/attention/metadata.py
 @@ -218,6 +218,7 @@ def _fused_decode_metadata_kernel(
@@ -98,19 +98,22 @@ index ba48665..d8608d9 100644
  
  
  @triton.jit
-@@ -502,6 +506,11 @@ def draft_extend_set_metadata(
+@@ -502,6 +506,14 @@ def draft_extend_set_metadata(
      )
  
  
-+# Programs per launch of the decode page-table gather, shared by all rows.
-+# Measured on H200: flat from 2048 to 8192 at 4 and 32 rows x 131072 pages.
++# Program budget per launch of the decode page-table gather, shared by all rows.
++# One program per column block of a table sized for the maximum context is mostly
++# programs that exit at once, and beyond a few thousand their launch cost exceeds
++# the gather for all but near-full contexts. A smaller budget makes each program
++# walk more blocks in sequence, which costs a few percent when every row is full.
 +_DECODE_METADATA_GRID_PROGRAMS = 4096
 +
 +
  def normal_decode_set_metadata(
      cache_seqlens_int32: torch.Tensor,
      cu_seqlens_k: torch.Tensor,
-@@ -549,10 +558,14 @@ def normal_decode_set_metadata(
+@@ -549,10 +561,14 @@ def normal_decode_set_metadata(
          or (page_size == 1 and swa_page_table is None and full_v2p is None)
          else 128
      )
@@ -128,7 +131,7 @@ index ba48665..d8608d9 100644
      )
      _fused_decode_metadata_kernel[grid](
          seq_lens,
-@@ -582,6 +595,7 @@ def normal_decode_set_metadata(
+@@ -582,6 +598,7 @@ def normal_decode_set_metadata(
          swa_v2p.stride(0) if swa_v2p is not None else 0,
          batch_size,
          max_seq_pages,

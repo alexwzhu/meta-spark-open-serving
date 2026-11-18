@@ -61,3 +61,13 @@ Blind: have NOT read the K1 entry in LEDGER.md.
   (stock too, eager!=graph, different sha each) -> stock non-reproducible there, as the component docstring says.
   r1 graph speedups int->k1: marlin_experts 3.2/2.2/4.7/6.9 %, marlin_moe_routed 1.4/1.6/4.5/6.6 %, moe_routed_experts 2.7/2.0/4.3/6.2 % (u1/u4/u16/u32).
   Summary any time: python3 bench/notes/k1_verifier_summ.py
+- 06:43 UTC: 84 raw lines, matrix still running
+- 07:00 UTC: 113 raw lines, matrix still running
+- 07:08 UTC MATRIX_DONE (129 raw lines, 0 errors). Full table: bench/notes/k1_verifier_summary.txt.
+  Bit: k1 4/4 (u16 5/5) eager+graph on marlin_experts, marlin_moe_routed, moe_routed_experts at 1/4/16/32; prefill u1 2/2.
+  integration same; stock 1/1 each. prefill u4/u16/u32: 0/N on ALL trees incl. stock (every run a different sha) -> unestablished.
+  Graph int->k1 (median of 4 run medians): marlin_experts 152.03->147.40 (+3.05%), 320.43->312.65 (+2.43%), 647.72->617.88 (+4.61%), 805.92->747.25 (+7.28%);
+  marlin_moe_routed +1.64/+1.68/+4.53/+6.39 %; moe_routed_experts +2.33/+2.14/+4.37/+6.18 %; prefill (2 rounds) +7.91/+9.47/+6.68/+7.13 %.
+- NEXT: append ledger block (one cat >> LEDGER.md), then read worker's K1 entry and compare.
+- 07:15 UTC DONE. Ledger block `#### K1 - verifier result - 2026-11-18 - k1` appended, plus one follow-up line comparing with the worker entry
+  (disagreement: bench block sizes are 8/16/48/64, not 8/16/32; block 32 untested). Verdict: verified with caveats. Nothing left to run.

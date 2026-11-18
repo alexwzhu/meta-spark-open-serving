@@ -73,3 +73,92 @@ bench/profiles/.
 - Not visible on the VM: FA3 attention, all-reduce, draft model, scheduler, host time.
 
 In progress: K1 and K7 verifiers, K9 worker; K3 worker launched into the free slot.
+
+## 2026-11-18 - K7 verified
+
+- K7 (k7, 7984ccb): VERIFIED, not merged yet. Bit check 88/88 pass on `moe_routed_experts`
+  and `marlin_moe_routed` at 1/4/16/32. Verifier's graph numbers, integration -> k7:
+  +4.1-4.6% at 1 user, +2.1-3.0% at 4, +0.8-1.0% at 16, +0.5-0.6% at 32 (4-8 us per layer
+  at every load). Above the 2% bar at 1 and 4 users only; no regression. Two style nits
+  (defensive getattr copied from stock, comment wrapping) noted for the integrator.
+- Waiting on: K1 verifier, K9 worker (then its verifier), K3 worker. Integrator for step 5
+  starts when K1 and K9 are settled.
+
+## 2026-11-18 - K3 worker done, verifier launched
+
+- K3 (k3, 0f337d5): worker done, 5 files +63/-18. Enables the existing fused QK-norm/RoPE +
+  FP8 KV store kernel for the FlashAttention backend on decode/verify. Finding: on this
+  torch build `bf16.to(float8_e4m3fn)` saturates at +-448, so the fused kernel differed from
+  stock only on NaN inputs; the worker made its clamp propagate NaN and all 65536 bf16
+  patterns now match. New components `attn_qk_kv_store` and `attn_qk_kv_store_exhaustive`
+  (goldens from stock). Bit check pass at 1/4/16/32. Worker's graph numbers: about 5 us
+  saved per layer at every load (about 0.32-0.35 ms per verify step over 62 layers).
+  Caveat: it also changes NaN handling on the TRT-LLM fused path (NaN stored as FP8 NaN
+  instead of -448). Blind verifier launched.
+- Still running: K1 verifier, K9 worker.
+
+## 2026-11-18 - K1 verified with caveats; block-32 coverage launched
+
+- K1 (k1, 2b96683): VERIFIED by the blind verifier, with caveats. Bit check pass at
+  1/4/16/32 on `marlin_experts`, `marlin_moe_routed`, `moe_routed_experts` (4/4 runs each)
+  and on prefill at 512 tokens. Graph, integration -> k1:
+  `marlin_experts` +3.1% / +2.4% / +4.6% / +7.3%; `moe_routed_experts` +2.3% / +2.1% /
+  +4.4% / +6.2%; `marlin_moe_routed` +1.6% / +1.7% / +4.5% / +6.4%; prefill shapes +6.7-9.5%.
+- K1 caveats (all go under needs-check-run):
+  - Cold JIT build of the Marlin module: 430.5 s on k1 vs 204.4 s on integration (+226 s,
+    364 kernel instantiations instead of 182). Paid once per cold server start.
+  - Prefill at 2048/8192/16384 tokens: stock itself is not reproducible in the bench, so
+    bit-exactness is unestablished there for any tree.
+  - Block size 32 (decode batch 8-14) was never executed by the bench, and it is the one
+    case where the sorted kernel needs more registers than the generic one (211 vs 210,
+    215 vs 208); safe by margin on this compiler, by measurement not by construction.
+  - The grid-equality argument depends on nvcc version and arch; same image on the judge.
+- Launched: a bench-coverage worker adding a component at 64-112 tokens (block size 32) and
+  checking k1 against stock there, before K1 is merged.
+- Still running: K9 worker, K3 verifier. Verified and waiting to merge: K1, K7, K8.
+
+## 2026-11-18 - K9 worker done, verifier launched
+
+- K9 (k9, 5a634bc): worker kept the inherited diff (metadata.py +55/-38; caps the launch
+  grid at 4096 programs, grid fixed at capture time, table width untouched). Bit check pass
+  on all four metadata components at 1/4/16/32 (96 runs). Worker's graph numbers: no change
+  at 1 and 4 users; at 16/32 users +25% / +30% on typical contexts (4-8 us), +72% / +171%
+  on short contexts (7-17 us), but -2.4% / -3.0% (1-2 us slower) when every row is near
+  max context. The op runs once per verify step, so the effect is microseconds per step.
+  Worker's reading: not a win at every load; merge only as a harmless cleanup or reject.
+  Blind verifier launched.
+- Still running: K3 verifier, K1 block-32 coverage worker.
+
+## 2026-11-18 - K3 verified
+
+- K3 (k3, 0f337d5): VERIFIED by the blind verifier. Bit check pass at 1/4/16/32 on
+  `attn_qk_kv_store` (5/5) and `attn_qk_kv_store_exhaustive` (2/2); mutated copies (old
+  clamp, no slot-0 skip) fail, so the fused path is really taken. Graph, integration -> k3,
+  us per 2 layers: 20.30 -> 9.98, 21.49 -> 11.07, 26.27 -> 15.78, 33.35 -> 22.21 at
+  1/4/16/32 users: 5.2-5.6 us saved per layer, about 0.32-0.35 ms per verify step.
+- K3 needs a check run for: the fused kernel now launching directly before FA3 (FA3 is
+  stubbed in the bench); whether the server's gates actually take the new path (otherwise
+  no gain, stock code runs); batch sizes not benched (BLOCK_M differs from stock at verify
+  batch 7; reduction layout shown identical from compiled IR only); TP-8 head counts.
+  One NaN-only behaviour change on the TRT-LLM path (NaN stored as FP8 NaN, not -448).
+- Verified and waiting to merge: K1, K3, K7, K8. Still running: K9 verifier, K1 block-32
+  coverage worker.
+
+## 2026-11-18 - K1 block-size 32 gap closed
+
+- New component `marlin_experts_midbatch` (64/80/96/112 tokens = decode batch 8/10/12/14,
+  all Marlin block size 32; goldens from stock, stock reproducible 4/4 per shape, negative
+  test fails as it should). k1 (2b96683) passes the bit check 3/3 at all four shapes, eager
+  and graph. Graph, integration -> k1: +3.4% / +3.6% / +3.3% / +3.7%.
+- K1 is clear to merge. Still for a check run: cold JIT build +226 s, prefill >= 2048 tokens.
+- Waiting on the K9 verifier, then the step 5 integrator (K1, K3, K7, K8, and K9 per verdict).
+
+## 2026-11-18 - K9 dropped; integrator on hold
+
+- K9: left out of the patch on the user's instruction. Its verifier and its detached bench
+  loop were stopped (no verifier result); closing note in the ledger, backlog status
+  `rejected`, branch k9 kept at 5a634bc.
+- The user has a merged candidate of K5 + K1 + K3 + K7 + K8 on branch `patch-candidate`
+  (wt/candidate, 63c7862) under bit check. The step 5 integrator is NOT launched until the
+  user reports that result. No agents are running. patch.diff is still integration
+  105cd0f (stock + K5).

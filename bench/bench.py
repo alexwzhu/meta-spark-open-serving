@@ -29,6 +29,7 @@ COMPONENTS += ("verify_input_load",)
 COMPONENTS += ("marlin_experts_prefill",)
 COMPONENTS += ("attn_decode_metadata_reuse",)
 COMPONENTS += ("attn_qk_kv_store", "attn_qk_kv_store_exhaustive")
+COMPONENTS += ("marlin_experts_midbatch",)
 LOADS = (1, 4, 16, 32)
 GPU_LOCK_PATH = "/tmp/gpu.lock"
 
