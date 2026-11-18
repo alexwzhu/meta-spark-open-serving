@@ -39,13 +39,22 @@ A win counts only if `--check` passes at every load and the `graph` speedup exce
 (stock run-to-run spread is under 1%). Do not run GPU work any other way; concurrent runs
 corrupt timings.
 
+The one exception is Nsight Compute. Only the profiler runs `ncu`, with the command under
+Profiling in `bench/README.md`. That command profiles `bench.py`, which takes the GPU lock
+itself, so it queues like any bench run. Do not wrap it in `flock`: the lock would be held
+twice and the run would hang. A worker whose hypothesis needs a profile asks the
+orchestrator for one.
+
 ## Roles
 
 **Orchestrator** (long-lived, thin). Picks open backlog items, launches one worker per item
-(4-6 at a time), reads only their reports, updates `BACKLOG.md` status. Does not edit code.
+(up to 4 at a time), reads only their reports, updates `BACKLOG.md` status. Does not edit
+code. Launches the profiler before the first round of workers and after each merge round.
 
-**Profiler** (one-off; rerun after merges). Runs Nsight Compute on the bench components at
-real shapes on `integration`, reports where time goes, reorders `BACKLOG.md`.
+**Profiler** (one-off; rerun after merges). Runs Nsight Compute on every bench component on
+`wt/integration` at 1 and 32 users. Reports time per kernel and what limits the top kernels
+(memory, compute, occupancy), and reorders the open items in `BACKLOG.md` by measured time.
+Does not edit code under `sglang/`.
 
 **Worker** (fresh per attempt, time-boxed). Takes one backlog item in its own worktree.
 Reads the item's notes and the ledger, implements the smallest change that tests the

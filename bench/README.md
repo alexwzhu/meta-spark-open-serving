@@ -11,7 +11,8 @@ output bytes with stock. Lives outside `sglang/`, so it never enters the patch.
     bench/run marlin_experts --users 16 --tree wt/k4 --check --json
 
 `bench/run` executes `bench.py` in the `okc` container (the judge's image) and takes a GPU
-lock, so concurrent calls queue. Do not run GPU work any other way.
+lock, so concurrent calls queue. Do not run GPU work any other way, except the profiler's
+`ncu` command under Profiling.
 
 Loads are 1, 4, 16, 32 users; a verify step is `users * 8` tokens.
 
@@ -63,6 +64,11 @@ rerun with `--check`, and confirm a deliberate numeric change fails the check.
     docker exec -e PYTHONDONTWRITEBYTECODE=1 okc bash -lc 'cd /work && ncu \
       --kernel-name regex:<name> --launch-count 2 \
       python bench/bench.py marlin_experts --users 16 --tree wt/stock --no-time'
+
+Only the profiler role runs this (see `SWARM.md`). `bench.py` takes the GPU lock, so the
+command queues behind bench runs as it is; do not wrap it in `flock`, or it will hang
+waiting on its own lock. Leave out `--kernel-name` to list every kernel the component
+launches.
 
 ## Limits
 
