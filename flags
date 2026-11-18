@@ -1,4 +1,4 @@
-# Your build's launch flags. Change a value, add a line or delete one;
+# Launch flags. Change a value, add a line or delete one;
 # okc serve check and submit launch your build with this file as it is.
 
 --tp-size 8
