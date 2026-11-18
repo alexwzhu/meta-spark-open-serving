@@ -1,0 +1,29 @@
+sgl_kernel_jit_activation_bf16_t_true
+sgl_kernel_jit_gptq_marlin_repack
+sgl_kernel_jit_muse_spark_routing_8_8_0_1_true
+05:23:51 tree=k1 phase=cold wall_s=512.223651896 out={"component": "marlin_experts", "users": 16, "tree": "wt/k1", "gpu": "NVIDIA H200", "finite": true, "nonzero_frac": 0.6797, "abs_mean": 0.6383, "sha256_eager": "2dba398515a7bc26", "sha256_graph": "2dba398515a7bc26", "eager_equals_graph": true, "bit_exact_eager": true, "bit_exact_graph": true}
+05:25:40 tree=k1 phase=warm wall_s=108.712203664 out={"component": "marlin_experts", "users": 16, "tree": "wt/k1", "gpu": "NVIDIA H200", "finite": true, "nonzero_frac": 0.6797, "abs_mean": 0.6383, "sha256_eager": "2dba398515a7bc26", "sha256_graph": "2dba398515a7bc26", "eager_equals_graph": true, "bit_exact_eager": true, "bit_exact_graph": true}
+sgl_kernel_jit_moe_wna16_marlin_bf16_t_true_false_true_false_false/build-3bf2ef0e56bff0b0/deps-e4476df1dcc6a797/
+# ninja log v7
+0	430496	1794978998584425330	cuda_0.o	114f26b235e7788a
+430496	430578	1794979429079694689	sgl_kernel_jit_moe_wna16_marlin_bf16_t_true_false_true_false_false.so	2fc8d77bdcd0e4dd
+total 12
+drwxr-xr-x 3 root root 4096 2026-11-18 05:23:49.279693892 +0000 .
+drwxr-xr-x 3 root root 4096 2026-11-18 05:16:38.578425355 +0000 ..
+drwxr-xr-x 2 root root 4096 2026-11-18 05:25:38.067267502 +0000 deps-e4476df1dcc6a797
+-rw-r--r-- 1 root root    0 2026-11-18 05:16:38.578425355 +0000 .lock
+sgl_kernel_jit_activation_bf16_t_true
+sgl_kernel_jit_gptq_marlin_repack
+sgl_kernel_jit_muse_spark_routing_8_8_0_1_true
+05:30:57 tree=integration phase=cold wall_s=317.508134171 out={"component": "marlin_experts", "users": 16, "tree": "wt/integration", "gpu": "NVIDIA H200", "finite": true, "nonzero_frac": 0.6797, "abs_mean": 0.6383, "sha256_eager": "2dba398515a7bc26", "sha256_graph": "2dba398515a7bc26", "eager_equals_graph": true, "bit_exact_eager": true, "bit_exact_graph": true}
+05:32:53 tree=integration phase=warm wall_s=115.704728295 out={"component": "marlin_experts", "users": 16, "tree": "wt/integration", "gpu": "NVIDIA H200", "finite": true, "nonzero_frac": 0.6797, "abs_mean": 0.6383, "sha256_eager": "2dba398515a7bc26", "sha256_graph": "2dba398515a7bc26", "eager_equals_graph": true, "bit_exact_eager": true, "bit_exact_graph": true}
+sgl_kernel_jit_moe_wna16_marlin_bf16_t_true_false_false_false_false/build-285378276fc3a34d/deps-500b6edf6ad0d106/
+# ninja log v7
+0	204360	1794979651117828093	cuda_0.o	84f89f37edc8db3a
+204360	204418	1794979855478040190	sgl_kernel_jit_moe_wna16_marlin_bf16_t_true_false_false_false_false.so	8b6b1f6f42e3d95
+total 12
+drwxr-xr-x 3 root root 4096 2026-11-18 05:30:55.654039514 +0000 .
+drwxr-xr-x 3 root root 4096 2026-11-18 05:27:31.114828105 +0000 ..
+drwxr-xr-x 2 root root 4096 2026-11-18 05:32:51.377594870 +0000 deps-500b6edf6ad0d106
+-rw-r--r-- 1 root root    0 2026-11-18 05:27:31.114828105 +0000 .lock
+COLD_DONE

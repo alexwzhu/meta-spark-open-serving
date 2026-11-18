@@ -3,3 +3,4 @@ __pycache__/
 bench/golden/
 *.swp
 sglang/
+bench/profiles/

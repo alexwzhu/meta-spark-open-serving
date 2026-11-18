@@ -27,6 +27,8 @@ COMPONENTS = ("marlin_experts", "moe_routed_experts", "marlin_moe_routed")
 COMPONENTS += ("attn_decode_metadata", "attn_decode_metadata_short", "attn_decode_metadata_long")
 COMPONENTS += ("verify_input_load",)
 COMPONENTS += ("marlin_experts_prefill",)
+COMPONENTS += ("attn_decode_metadata_reuse",)
+COMPONENTS += ("attn_qk_kv_store", "attn_qk_kv_store_exhaustive")
 LOADS = (1, 4, 16, 32)
 GPU_LOCK_PATH = "/tmp/gpu.lock"
 
