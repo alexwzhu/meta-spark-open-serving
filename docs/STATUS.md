@@ -245,3 +245,22 @@ Next: blind verifier for k15, then final patch-blocksize.diff.
 - Same rule defect exists in 4 other Marlin callers (fused_marlin_moe.py:249, three LoRA
   runners); not changed, proposed as a separate PR.
 - Running: blind verifier for k15. K13 still blocked.
+
+## 2026-11-19 08:20 UTC - current state: patch.diff scored 1.075x
+
+- `patch.diff` = stock + K5 + K8 + K1 + K7 + K3 + K15 (VM integration e55ac58): 18,908 bytes,
+  9 files, +145/-35, sha256 7e05d022c57bd75d. Unchanged since commit b1e02cb.
+- Scored run 0b5c0cb43d144d09 with this patch: passed, 1.075x (c1 1.118, c4 1.063, c16 1.059,
+  c32 1.060). Correctness passed with margin, so K15's run-to-run last-bit variation is
+  accepted by the judge. Previous score 1.014x (K5 only). Table in LEDGER.md.
+- The K15 blind verifier never wrote a verdict (cut off by the VM stop on 2026-11-18).
+- Round of 2026-11-19 02:45-06:40 UTC on the VM (baseline e55ac58), as last read at 06:10 UTC:
+  K16 and K17 verified with conditions, K17b worker done with its verifier running, K18
+  partial, K14 rejected, K13 parked; see BACKLOG.md "Added 2026-11-19". None of it is in
+  `patch.diff` and none adds speed at the four scored loads except the unfinished K18.
+  The VM was found STOPPED at 07:15 UTC; that round's branches, patch files
+  (patch-k16.diff, patch-k17.diff, patch-k17b.diff, patch-k16-k17.diff), ledger entries and
+  notes are on its disk only. The VM's own BACKLOG / LEDGER / STATUS are newer than these
+  copies for that round and must be merged by hand at the next sync, not overwritten.
+- Deadline 2026-11-20 07:59 UTC. Today's scored run is used; one more becomes available at
+  00:00 UTC on 2026-11-20.

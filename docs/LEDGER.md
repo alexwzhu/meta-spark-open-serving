@@ -225,5 +225,25 @@ Read this before starting work so you do not repeat a rejected attempt.
 - GPU memory, from the code: lock workspace is `sms * 4` ints whatever the block; `cache1/2/3` depend on tokens only; the fp32 reduce buffer is `min(size_n * padded_rows, sms * 4 * block * 256)` floats (x2 at block 8), i.e. 34.6 MB per GEMM at block 64 and 8.65 MB at block 8 or 16, 17.3 MB at 32; `sorted_token_ids` shrinks (`numel + 257 * (block - 1)`), `expert_ids` grows by a few hundred ints. Peak does not grow; decode graphs hold about 26 MB less per captured Marlin GEMM.
 - Components added (bench only, goldens from wt/stock, one `COMPONENTS` line): `marlin_experts_bigbatch` (176/208/224/240 tokens = batch 22/26/28/30; stock reproducible 2/2 per shape, k15's change fails its check), and bytes-only `marlin_experts_bigbatch_canon`, `marlin_experts_prefill_canon`, `marlin_moe_routed_canon`, `moe_routed_experts_canon` (helper `bench/components/_canonical_align.py`). Stock's canonical bytes equal its plain bytes wherever the plain component is reproducible. Raw `bench/notes/k15_worker_raw.jsonl` (395 runs, 0 errors), tables `bench/notes/k15_summary.txt`, notes `bench/notes/k15_worker.md`, cold build `bench/notes/k15_cold.log`.
 - Risks: (1) the reproducibility loss above, in decode from about 12 users; (2) real routing is not uniform: a rank whose experts are hot gets more multi-block experts, each extra block costs about 7.5-10 us (it restreams the expert's weights), measured only at uniform load; a rank with all routes local would run about 4 blocks of 8 per expert at 128 tokens, slower than stock's one block of 48; the block size cannot follow the data because it is fixed at graph capture; (3) outputs differ from stock in the last bits at most decode shapes by design; end-to-end agreement needs a check run; (4) not exercised: token counts that are not a multiple of 8, non-EP (unchanged by construction), other expert counts / top_k / EP sizes (by derivation only).
-- Verifier: pending
-- Verdict: pending verification; worker's reading: the rule is right and general, K1 holds under the new block sizes, graph speedup +54% to +89% at 16/32 users, +36% at 64..112 tokens, +4-5% at 4 users, none at 1 user or in long prefill; it fails the classic bit check by design and, beyond what was decided, makes decode last bits vary run to run. needs-check-run, and the user should accept or reject the reproducibility loss first.
+- Verifier: blind verifier cut off by the VM stop before a verdict; its first round reproduced the block sizes, timings, K1 equality at all 16 canonical shapes and the fp64 error figures (`bench/notes/verifier_k15.md`).
+- Verdict: merged by user decision, run-to-run variation accepted; passed end to end in scored run 0b5c0cb43d144d09 (1.075x, decode KL 0.011 of 0.035). Worker's reading at the time: the rule is right and general, K1 holds under the new block sizes, graph speedup +54% to +89% at 16/32 users, +36% at 64..112 tokens, +4-5% at 4 users, none at 1 user or in long prefill; it fails the classic bit check by design and, beyond what was decided, makes decode last bits vary run to run. needs-check-run, and the user should accept or reject the reproducibility loss first.
+
+### End-to-end results (okc, 8xH200) - updated 2026-11-19
+
+| Job | Kind | Patch | Result |
+|---|---|---|---|
+| 24f744b4eb944fb3 | check, 16 users | K5 | passed |
+| 04e613dffb9c472e | scored run | K5 | 1.014x (c1 1.020, c4 1.018, c16 1.009, c32 1.009); memory +0.0 GB |
+| 420ea606e58e4fe4 | check, 16 users | K5 + K8 + K1 + K7 + K3 | passed; 12,704 vs stock 12,302 tok/s/GPU (about 1.033x, indicative) |
+| 0b5c0cb43d144d09 | scored run | K5 + K8 + K1 + K7 + K3 + K15 (current `patch.diff`) | 1.075x (c1 1.118, c4 1.063, c16 1.059, c32 1.060) |
+| d401953a292a4f1d | check, 16 users | same as the 1.075x run | still queued on 2026-11-19 08:16 UTC; redundant |
+
+- Run 0b5c0cb43d144d09 in detail: prefill KL 0.05 (limit 0.11), decode KL 0.011 (limit 0.035),
+  matching prefix 0.15 (min 0.05), agreement 0.96 first turns / 0.97 later turns, GPU memory
+  0.1 GB under stock. Token capacity 1,889,034 -> 1,834,516 because the prefill graph holds
+  0.8 GB more; reported by the judge as a size that follows, not a settings change.
+  Tok/s/GPU 6,898 / 10,300 / 13,103 / 13,374 at 1 / 4 / 16 / 32 users; spread 4.0% at 1 user.
+- Component vs end to end: K15 made the Marlin component 65% faster at 16 users and added
+  about 2.5 points end to end there (1.033x -> 1.059x), so the verify step's Marlin time is a
+  small share of serving time at that load. The patch files are not named in the okc report;
+  the patch column is from the submission order.

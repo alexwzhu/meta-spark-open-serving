@@ -212,6 +212,15 @@ not 12 = 43 us. That column counts every launch under 10 us, including the route
 
 | # | Candidate | Where | Bit-exactness | Status |
 |---|---|---|---|---|
-| K15 | Size Marlin blocks by the routes that reach this EP rank (divide by global, not local, expert count) | `srt/layers/muse_spark/muse_spark_fp4_moe.py` block-size rule | NOT byte-exact where the block size changes (fp32 reduction order); gate is byte-equality at 1 user + error vs fp64 reference no larger than stock + K1 sorted path identical to generic | in-progress |
-| K13 | Skip dequant/mma for padded m-blocks inside a Marlin block | `kernels/jit/csrc/gemm/marlin_moe/marlin_template.h` | Exact in arithmetic; register-count risk as K1 | open (blocked on K15) |
-| K14 | Remove the input copy on the 8-token projection path | `bf16_gemm_dispatch` path of the pre-expert projection | Exact if GEMM kernel unchanged | open |
+| K15 | Size Marlin blocks by the routes that reach this EP rank (divide by global, not local, expert count) | `srt/layers/muse_spark/muse_spark_fp4_moe.py` block-size rule | NOT byte-exact where the block size changes (fp32 reduction order); gate is byte-equality at 1 user + error vs fp64 reference no larger than stock + K1 sorted path identical to generic | merged (in the 1.075x scored run) |
+| K13 | Skip dequant/mma for padded m-blocks inside a Marlin block | `kernels/jit/csrc/gemm/marlin_moe/marlin_template.h` | Exact in arithmetic; register-count risk as K1 | parked (nothing left for it in decode under K15) |
+| K14 | Remove the input copy on the 8-token projection path | `bf16_gemm_dispatch` path of the pre-expert projection | Exact if GEMM kernel unchanged | rejected (bench artifact; the server never runs the copy) |
+
+## Added 2026-11-19 (round after K15; branches and patch files are on the VM, not synced)
+
+| # | Candidate | Where | Bit-exactness | Status |
+|---|---|---|---|---|
+| K16 | Move Marlin blocks from 8 to 16 rows at 0.7 mean fill (changes selection only at 180-230 tokens) | `srt/layers/muse_spark/muse_spark_fp4_moe.py` block-size rule | K15 gate; bytes equal where the launch is unchanged | verified with conditions, not merged; no gain at 8/32/128/256 tokens |
+| K17 | Stable in-bucket row order in the aligner, so K15 outputs are reproducible | new JIT kernel beside `kernels/jit/csrc/moe/moe_align_kernel.cu`, opt-in from the Muse Spark path | Equal to baseline where baseline is reproducible | verified with conditions, not merged; quadratic cost on hot experts in long prefill |
+| K17b | K17 only for steps up to 256 tokens, stock aligner above | `muse_spark_fp4_moe.py` | As K17 | worker done; verifier result not synced |
+| K18 | Choose the Marlin exec config by resident threads per SM (block-8 kernel 3 x 128 -> 2 x 256 threads) | `kernels/jit/csrc/gemm/marlin_moe/moe_wna16_marlin.cuh` | Changes bytes at every block-8 shape, including 1 and 4 users | partial, no patch; one timing round, gate unfinished |
